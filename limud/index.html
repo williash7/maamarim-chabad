@@ -68,7 +68,7 @@ function draw(){
   return `<h2>${E(it[0].name.split(',').pop().trim())}</h2><div class="list">${it.map(c=>{
    const nw=c.status==='new';
    const href=nw?`read.html?m=${encodeURIComponent(c.file)}`:`../#/m/${encodeURIComponent(c.oldId)}`;
-   return `<a class="c ${nw?'new':'old'}" href="${href}"><div><h3>${E(c.name.split(',')[0])}</h3><small>${E(c.occasion)} · ${c.mid}</small></div><span class="b">${nw?'לימוד מודרך חדש':'גרסה ישנה'}</span></a>`}).join('')}</div>`}).join('');
+   return `<a class="c ${nw?'new':'old'}" href="${href}"><div><h3>${E(c.name.split(',')[0])}</h3><small>${E(c.occasion)}${c.added?" · נוסף חדש":""}</small></div><span class="b">${nw?'לימוד מודרך חדש':'גרסה ישנה'}</span></a>`}).join('')}</div>`}).join('');
 }
 document.querySelectorAll('.filt button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
 draw();
