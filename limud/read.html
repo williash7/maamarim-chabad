@@ -156,6 +156,15 @@ foot{display:block}
 <section class="sec" id="pairs"><h2>זה מול זה</h2><p class="cap">הניגודים שעליהם המאמר בנוי. המאמר אינו מביא משל ונמשל במפורש, ולכן מוצגים כאן הצמדים שהוא עצמו מעמיד זה מול זה</p><table class="prs"><thead><tr><th>צד אחד</th><th>הצד השני</th><th>שלב</th></tr></thead><tbody id="prs"></tbody></table></section>
 <section class="sec" id="act"><h2>הוראה למעשה</h2><ul class="act" id="practice"></ul></section>
 <section class="sec" id="cx"><h2>מושגים</h2><p class="cap">לחיצה מובילה למקום שבו המושג מוסבר</p><div class="cx" id="cxl"></div></section>
+<style>
+.site{display:grid;gap:12px}
+.sbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.sbox h3{font-size:18px;margin-bottom:2px}.sbox .by{color:var(--mute);font-size:13px;margin-bottom:8px}
+.sbox ol,.sbox ul{margin:0;padding-inline-start:20px}.sbox li{margin-bottom:6px;line-height:1.7}
+.sbox .serif{font-size:17.5px;line-height:1.8;color:var(--ink)}
+.sbox blockquote{margin:0 0 10px;padding-inline-start:12px;border-inline-start:2px solid var(--gold);font-family:"Frank Ruhl Libre",serif;font-size:17px;line-height:1.75}
+</style>
+<section class="sec" id="site"><h2>מהאתר: נושאים, תקציר וביטויים</h2><p class="cap">מתוך עמוד המאמר ב־maamorim.com, בנוסח המקורי</p><div class="site" id="sitebox"></div></section>
 <section class="sec" id="bg"><h2>רקע ומקורות</h2><ul class="act" id="bgl"></ul><h3 style="font-size:19px;margin:22px 0 10px">הערות שבמקור</h3><ul class="fn" id="fnl"></ul></section>
 <div class="ft" id="ft"></div>
 </main>
@@ -201,6 +210,8 @@ const svg=(k,w=150,h=100)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${SC
 const stars=Array.from({length:34},(_,i)=>`<circle cx="${(i*137.5+23)%420}" cy="${(i*71.3+11)%90}" r="${(i%3)*.5+.7}" fill="#fff" opacity="${.35+(i%4)*.15}"/>`).join('');
 $('hero').innerHTML=`<svg viewBox="0 0 420 170" aria-hidden="true">${stars}<rect x="70" y="142" width="280" height="7" rx="3.5" fill="#f2c14e"/>${Array.from({length:8},(_,i)=>{const x=95+i*33.5-(i>3?0:0);return `<rect x="${x-6}" y="${100}" width="12" height="42" rx="3" fill="#f6eedb"/>${fl(x,98,1.35,i*.17)}`}).join('')}<rect x="204" y="78" width="12" height="22" rx="3" fill="#f6eedb" opacity="0"/></svg><div class="date">${E(M.dateLine||M.year)}</div><h1>${E(M.fullTitle)}</h1><p class="sub">${E(M.lead)}</p><a class="down" href="#s1">התחילו ללמוד ↓</a>`;
 $('lead').textContent='לשון המאמר המלאה מימין, ומול כל שורה הביאור שלה משמאל: המקורות במלואם עם רש"י, השאלות שעולות מהם, כרטיס לכל ספר והסבר בלשון פשוטה.';
+if(M.site){const S=M.site;$('sitebox').innerHTML=(S.topics?`<div class="sbox"><h3>נושאי המאמר</h3><div class="by">ר' לוי ג'ייקובסון</div><ol class="serif">${S.topics.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div>`:'')+(S.summary?`<div class="sbox"><h3>תקציר המאמר</h3><div class="by">ר' שניאור זלמן פרקש</div><p class="serif" style="margin:0">${E(S.summary)}</p></div>`:'')+(S.sayings?`<div class="sbox"><h3>פתגמים וביטויים</h3><div class="by">ר' לוי ג'ייקובסון</div>${S.sayings.map(x=>`<blockquote>${E(x)}</blockquote>`).join('')}</div>`:'')+(S.background?`<div class="sbox"><h3>רקע</h3><div class="by">ר' שניאור זלמן פרקש</div><p class="serif" style="margin:0">${E(S.background)}</p></div>`:'')+(S.links?`<div class="sbox"><h3>קישורים</h3><ul>${S.links.map(([t,u])=>`<li><a href="${E(u)}">${E(t)}</a></li>`).join('')}</ul></div>`:'')}else{$('site').remove()}
+if(M.site&&M.site.category)M.info.push(["סוג",M.site.category]);
 $('info').innerHTML=M.info.map(([a,b])=>`<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`).join('')+`<div><dt>הנוסח</dt><dd><a href="${E(M.source.site)}">${E(M.source.label)}</a></dd></div>`;
 /* ── שלבים ── */
 $('flow').innerHTML=M.steps.map((s,si)=>`<section class="step" id="${s.id}"><div class="sh"><div><div class="ch">שלב ${si+1} · ${E(s.ch)}</div><h3>${E(s.title)}</h3><p>${E(s.q)}</p></div><div class="sc">${svg(s.scene)}</div></div><div class="rows">${s.lines.map(l=>`<div class="row${l.g.length?'':' empty'}"><div class="tx">${line(l.t,l.hl)}</div><div class="cn"></div><div class="gl2">${l.g.map(item).join('')}</div></div>`).join('')}</div>${s.end?`<div class="end"><div class="lb">מה למדנו בשלב הזה</div><p>${E(s.end.t)}</p>${s.end.pair?`<div class="pr"><div><b>${E(s.end.pair.a)}</b>${E(s.end.pair.at)}</div><div><b>${E(s.end.pair.b)}</b>${E(s.end.pair.bt)}</div></div>`:''}</div>`:''}</section>`).join('');
@@ -213,7 +224,7 @@ $('bgl').innerHTML=M.background.map(x=>`<li>${E(x)}</li>`).join('');
 $('fnl').innerHTML=M.footnotes.map(([n,t])=>`<li><b>${E(n)})</b>${E(t)}</li>`).join('');
 $('ft').innerHTML=`נוסח המאמר: <a href="${E(M.source.site)}">${E(M.source.label)}</a>. ${E(M.credits||'')} · <a href="./">לספריית המאמרים</a>`;
 /* ── ניווט ── */
-const nav=[['lib','← ספרייה'],['about','על המאמר'],...M.steps.map((s,i)=>[s.id,`${i+1}. ${s.ch}`]),['sum','סיכום'],['pairs','זה מול זה'],['act','הוראה'],['cx','מושגים'],['bg','רקע']];
+const nav=[['lib','← ספרייה'],['about','על המאמר'],...M.steps.map((s,i)=>[s.id,`${i+1}. ${s.ch}`]),['sum','סיכום'],['pairs','זה מול זה'],['act','הוראה'],['cx','מושגים'],['site','מהאתר'],['bg','רקע']];
 $('toc').innerHTML=nav.map(([id,t])=>id==='lib'?`<a href="./">${E(t)}</a>`:`<a href="#${id}" data-id="${id}">${E(t)}</a>`).join('');
 document.querySelectorAll('.toc a[data-id]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.dataset.id);t&&scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})}));
 const nav2=nav.filter(([id])=>id!=='lib');const tocA=[...document.querySelectorAll('.toc a[data-id]')],secs=nav2.map(([id])=>$(id));

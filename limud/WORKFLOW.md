@@ -10,8 +10,16 @@
 - `LOG.md` – שורה לכל ריצה: תאריך, מאמר, מה נעשה, ומה חסר או לא ודאי.
 
 ## שלבי העבודה למאמר
-1. **מציאת המאמר.** מוצאים ב־maamorim.com את העמוד שלו (`https://maamorim.com/en/j/<id>`). ה־id באתר שונה מה־mid שבקטלוג. ה־mid הוא המספר של maamorim.app. מחפשים לפי שם ושנה, למשל ברשימת חנוכה בעמוד הבית (`#c0`) או ב־`https://maamorim.com/en/all`. ב־WebFetch מוציאים מהעמוד את קישור ה־PDF (Google Drive), את התאריך, את ההתוועדות, אם הוא מוגה, ואיפה נדפס.
-2. **הנוסח.** מורידים את ה־PDF דרך הכלי של Google Drive (`download_file_content` עם ה־fileId). מציירים את העמודים ב־`pdftoppm -r 220`, ומתמללים **מהתמונות**. את טקסט ה־PDF לא לוקחים, כי הוא שבור. מתמללים מילה במילה, כולל מספרי ההערות (בסימון `^5` או `*^5`), וכותבים גם את ההערות.
+1. **מציאת המאמר.** הגישה לאתר ישירה, ב־curl: `maamorim.com`, `drive.google.com` ו־`drive.usercontent.google.com` מאושרים. מוצאים את עמוד המאמר `https://maamorim.com/en/j/<id>`. ה־id באתר שונה מה־mid שבקטלוג, כי ה־mid הוא המספר של maamorim.app. לכן מחפשים לפי שם ושנה: ברשימת חנוכה בעמוד הבית, או בדף `https://maamorim.com/en/all`. מורידים את ה־HTML של העמוד ב־curl, ומוציאים ממנו בדיוק כפי שהם, בלי לשנות מילה:
+   - "Topics discussed" (ר' לוי ג'ייקובסון) → `site.topics`
+   - "Summary of the maamar" (ר' שניאור זלמן פרקש) → `site.summary`
+   - "Sayings · expressions" (ר' לוי ג'ייקובסון) → `site.sayings`
+   - "Background" (ר' שניאור זלמן פרקש) → `site.background`
+   - הקטגוריה (למשל Good for beginners) בעברית → `site.category`
+   - קישורים: ההתוועדות (mafteiach.app), שיעורים וה־PDF → `site.links`
+
+   כמו כן: התאריך, אם המאמר מוגה, ואיפה נדפס.
+2. **הנוסח.** מורידים את ה־PDF ב־curl: `curl -sL "https://drive.google.com/uc?export=download&id=<fileId>"`. אם מקבלים דף אזהרה במקום PDF, מנסים `https://drive.usercontent.google.com/download?id=<fileId>&export=download&confirm=t`. מציירים את העמודים ב־`pdftoppm -r 220` ומתמללים **מהתמונות**, כי טקסט ה־PDF שבור. מתמללים מילה במילה, כולל מספרי ההערות (`^5` או `*^5`), וכותבים גם את ההערות.
 3. **הבנה – לפני כתיבה.** קוראים את כל המאמר וכותבים לעצמך מפה: הקושיא, כל שלב, איך השלבים מתחברים לתירוץ, והסיום. בודקים אותה מול נושאי המאמר והתקציר שבעמוד באתר. רק אחרי זה כותבים ביאורים.
 4. **מקורות מלאים.** את הטקסטים לוקחים ממאגר ספריא בגיטהאב: `Sefaria/Sefaria-Export-Archive`, commit `0494cd32f`. משכפלים עם `--filter=blob:none --no-checkout` ומוציאים קבצים בודדים עם `git show 0494cd32f:<path>`. דוגמאות לנתיבים:
    - תנ"ך: `json/Tanakh/Writings/Proverbs/Hebrew/Tanach with Nikkud.json`
@@ -27,7 +35,7 @@
    - שורה: `t` = לשון המאמר המדויקת, משפט או חלק ממשפט. `hl` = הביטוי המדויק מתוך `t` שהביאור מתייחס אליו. `g` = פריטי הלימוד.
    - סוגי פריטים: `src` (מקור מלא, ולפסוק גם `rashi`), `q` (שאלה קצרה), `book` (כרטיס ספר: name, by, when, what), `learn` (הסבר, עם `lead` כמו "מה לומדים מזה" או "בפשטות"), `concept` (תיבת מושג), `table`.
    - הסבר לכל שורה שצריכה הסבר: מה היא אומרת, למה היא באה כאן, ואיך היא ממשיכה את מה שלפניה. מושג חסידי מקבל תיבת מושג בפעם הראשונה שהוא מופיע.
-   - בסוף הקובץ: `summary.flow` (מהלך המאמר בצעדים), `summary.practice` (הוראה למעשה), `background`, `footnotes`, `info`, `dateLine`, `credits` ו־`source`.
+   - בסוף הקובץ: `site` (מהאתר, ראו שלב 1), `summary.flow` (מהלך המאמר בצעדים), `summary.practice` (הוראה למעשה), `background`, `footnotes`, `info`, `dateLine`, `credits` ו־`source`.
 6. **בדיקה – חובה.**
    - שרשור כל ה־`t` של כל השורות זהה מילה במילה לתמלול. שומרים את התמלול ב־`limud/src/<id>.txt` ומריצים `node limud/tools/check.js limud/m/<id>.js limud/src/<id>.txt`.
    - כל `hl` נמצא בתוך ה־`t` שלו.
