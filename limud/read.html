@@ -232,7 +232,7 @@ const rows=[...document.querySelectorAll('.row')];let cur=null,tick=false;
 function onScroll(){tick=false;const mid=innerHeight*.42;let best=null,bd=1e9;for(const r of rows){const b=r.getBoundingClientRect();if(b.bottom<60||b.top>innerHeight)continue;const d=b.top<=mid&&b.bottom>=mid?0:Math.min(Math.abs(b.top-mid),Math.abs(b.bottom-mid));if(d<bd){bd=d;best=r}}
  if(best!==cur){cur&&cur.classList.remove('on');best&&best.classList.add('on');cur=best}
  let on=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<140)on=i});tocA.forEach((a,i)=>a.classList.toggle('on',i===on));
- const a=tocA[on];if(a&&a.dataset.v!=='1'){tocA.forEach(x=>x.dataset.v='');a.dataset.v='1';a.scrollIntoView({inline:'center',block:'nearest'})}}
+ const a=tocA[on];if(a&&a.dataset.v!=='1'){tocA.forEach(x=>x.dataset.v='');a.dataset.v='1';const T=$('toc'),tr=T.getBoundingClientRect(),ar=a.getBoundingClientRect();T.scrollBy({left:(ar.left+ar.width/2)-(tr.left+tr.width/2),behavior:'smooth'})}}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 /* ── הערות ── */
 const pop=$('pop');
