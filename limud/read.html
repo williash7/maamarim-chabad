@@ -42,8 +42,14 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .rot button{background:none;border:0;color:var(--mute);font:inherit;margin-inline-start:10px;cursor:pointer}
 @media (max-width:820px) and (orientation:portrait){.rot.show{display:block}}
 </style>
+<div class="vm" id="vm" role="dialog" aria-label="בחירת תצוגה"><h4>תצוגה</h4>
+<label><input type="radio" name="v" value="all"><span><b>הכול</b>מאמר וביאור זה מול זה, ואיור צף בפינה</span></label>
+<label><input type="radio" name="v" value="noanim"><span><b>ללא אנימציה</b>מאמר וביאור זה מול זה</span></label>
+<label><input type="radio" name="v" value="anim"><span><b>מאמר ואנימציה</b>לשון המאמר בלבד, והאיור בצד שמאל</span></label>
+<label><input type="radio" name="v" value="mix"><span><b>משולב ואנימציה</b>כל שורה ומתחתיה הביאור, והאיור בצד שמאל</span></label>
+</div>
 <div class="rot" id="rot">לתצוגה של שני טורים זה מול זה – סובבו את הטלפון לרוחב<button id="rotx" aria-label="סגירה">✕</button></div>
-<nav class="top" aria-label="ניווט"><div class="wrap topin"><div class="toc" id="toc"></div><div class="tools"><button id="tg" aria-pressed="false">נוסח בלבד</button></div></div></nav>
+<nav class="top" aria-label="ניווט"><div class="wrap topin"><div class="toc" id="toc"></div><div class="tools"><button id="tg" aria-haspopup="true" aria-expanded="false">⚙ תצוגה</button></div></div></nav>
 
 <style>
 .hero{margin:18px 0 8px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#060918 0%,#121a44 55%,#2a1f45 100%);text-align:center;padding:30px 20px 34px;position:relative}
@@ -140,6 +146,28 @@ a{color:var(--blue)}
 }
 body.only .cn,body.only .gl2{display:none}
 body.only .row{grid-template-columns:1fr}
+.vm{position:fixed;top:58px;left:max(14px,calc((100vw - 1240px)/2 + 3vw));z-index:40;background:#1a2147;border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:min(340px,calc(100vw - 28px));box-shadow:0 16px 40px rgba(0,0,0,.5);display:none}
+.vm.on{display:block}.vm h4{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:500}
+.vm label{display:flex;gap:10px;align-items:flex-start;padding:9px 6px;border-radius:10px;cursor:pointer}.vm label:hover{background:var(--soft)}
+.vm input{margin-top:5px;accent-color:#f2c14e;width:18px;height:18px;flex:none}.vm b{display:block;font-size:16px}.vm span{font-size:14px;color:var(--dim);line-height:1.45}
+body.v-noanim .live,body.v-noanim .sc{display:none!important}body.v-noanim .sh,body.v-noanim .sh.hasbig{grid-template-columns:1fr}
+body.v-anim .cn,body.v-anim .gl2{display:none}body.v-anim .row{grid-template-columns:1fr}
+body.v-mix .row{grid-template-columns:1fr}body.v-mix .cn{display:none}body.v-mix .gl2{padding:6px 10px 14px 0;margin-inline-start:14px;border-inline-start:1px solid var(--line);padding-inline-start:12px}
+@media (min-width:700px){
+ body.v-anim #flow,body.v-mix #flow{margin-left:calc(min(40vw,540px) + 26px)}
+ body.v-anim .live,body.v-mix .live{top:64px;bottom:auto;left:max(14px,calc((100vw - 1240px)/2 + 3vw));width:min(40vw,540px);cursor:zoom-in}
+ body.v-anim .live button,body.v-mix .live button{display:none}
+ body.v-anim .live.min,body.v-mix .live.min{width:min(40vw,540px);height:auto;border-radius:16px}
+ body.v-anim .live.min svg,body.v-mix .live.min svg{opacity:1}body.v-anim .live.min::after,body.v-mix .live.min::after{display:none}
+ body.v-anim .sc,body.v-mix .sc{display:none}body.v-anim .sh,body.v-mix .sh{grid-template-columns:1fr}
+}
+@media (max-width:699px){
+ body.v-anim .live,body.v-mix .live{top:52px;bottom:auto;left:0;right:0;width:100%;border-radius:0;border:0;border-bottom:1px solid var(--line)}
+ body.v-anim .live button,body.v-mix .live button{display:none}
+ body.v-anim .live.min,body.v-mix .live.min{width:100%;height:auto;border-radius:0}body.v-anim .live.min svg,body.v-mix .live.min svg{opacity:1}body.v-anim .live.min::after,body.v-mix .live.min::after{display:none}
+ body.v-anim .sc,body.v-mix .sc{display:none}body.v-anim .sh,body.v-mix .sh{grid-template-columns:1fr}
+ body.v-anim .step,body.v-mix .step{scroll-margin-top:calc(66vw + 60px)}
+}
 @media (max-width:600px),(orientation:portrait) and (max-width:820px){
  .row{grid-template-columns:1fr}.cn{display:none}
  .gl2{padding:6px 10px 14px 0;margin-inline-start:14px;border-inline-start:1px solid var(--line);padding-inline-start:12px}
@@ -282,7 +310,7 @@ document.querySelectorAll('.sc').forEach(el=>el.addEventListener('click',()=>{co
 $('zoom').addEventListener('click',()=>{$('zoom').classList.remove('on');zi=-1});
 $('live').addEventListener('click',e=>{const lv=$('live');if(e.target.id==='livex'){lv.classList.add('min');try{sessionStorage.setItem('livemin','1')}catch(x){}return}if(lv.classList.contains('min')){lv.classList.remove('min');try{sessionStorage.removeItem('livemin')}catch(x){}return}if(liveI<0)return;zi=liveI;$('zoomv').innerHTML=H.wrap(M.scenes[M.steps[liveI].scene](sp[liveI]??1,H),'z');$('zoom').classList.add('on')});
 try{if(sessionStorage.getItem('livemin'))$('live').classList.add('min')}catch(x){}let cur=null,tick=false;
-function onScroll(){tick=false;const mid=innerHeight*.42;let best=null,bd=1e9;for(const r of rows){const b=r.getBoundingClientRect();if(b.bottom<60||b.top>innerHeight)continue;const d=b.top<=mid&&b.bottom>=mid?0:Math.min(Math.abs(b.top-mid),Math.abs(b.bottom-mid));if(d<bd){bd=d;best=r}}
+function onScroll(){tick=false;let mid=innerHeight*.42;const LV=$('live'),bc=document.body.classList;if(innerWidth<700&&(bc.contains('v-anim')||bc.contains('v-mix'))&&LV.classList.contains('show')){const lb=LV.getBoundingClientRect().bottom;mid=lb+(innerHeight-lb)*.3}let best=null,bd=1e9;for(const r of rows){const b=r.getBoundingClientRect();if(b.bottom<60||b.top>innerHeight)continue;const d=b.top<=mid&&b.bottom>=mid?0:Math.min(Math.abs(b.top-mid),Math.abs(b.bottom-mid));if(d<bd){bd=d;best=r}}
  if(best!==cur){cur&&cur.classList.remove('on');best&&best.classList.add('on');cur=best}
  if(M.scenes&&best){const st=best.closest('.step'),si=stepsEl.indexOf(st),rs=[...st.querySelectorAll('.row')],ix=rs.indexOf(best),b=best.getBoundingClientRect(),fr=Math.max(0,Math.min(1,(mid-b.top)/Math.max(1,b.height))),pp=Math.max(0,Math.min(1,(ix+fr)/rs.length));
   stepsEl.forEach((x,i)=>{const want=i<si?1:i>si?0:pp;if(Math.abs((sp[i]??-1)-want)>.008)drawScene(i,want)});
@@ -297,7 +325,12 @@ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScrol
 const pop=$('pop');
 document.addEventListener('click',e=>{const s=e.target.closest('sup[data-f]');if(!s){pop.style.display='none';return}const t=fnMap[s.dataset.f];if(!t)return;pop.textContent=s.dataset.f+') '+t;pop.style.display='block';const b=s.getBoundingClientRect();pop.style.top=Math.min(innerHeight-90,b.bottom+6)+'px';pop.style.left=Math.max(8,Math.min(innerWidth-330,b.left-150))+'px'});
 /* ── נוסח בלבד ── */
-$('tg').addEventListener('click',e=>{const on=document.body.classList.toggle('only');e.currentTarget.setAttribute('aria-pressed',on)});
+{const views=['all','noanim','anim','mix'];let v='all';try{const x=localStorage.getItem('limudView');if(views.includes(x))v=x}catch(e){}
+const setV=x=>{v=x;views.forEach(k=>document.body.classList.toggle('v-'+k,k===x));document.querySelectorAll('#vm input').forEach(i=>i.checked=i.value===x);try{localStorage.setItem('limudView',x)}catch(e){};liveK='';onScroll()};
+document.querySelectorAll('#vm input').forEach(i=>i.addEventListener('change',()=>{setV(i.value);$('vm').classList.remove('on');$('tg').setAttribute('aria-expanded','false')}));
+$('tg').addEventListener('click',e=>{e.stopPropagation();const on=$('vm').classList.toggle('on');e.currentTarget.setAttribute('aria-expanded',on)});
+document.addEventListener('click',e=>{if(!e.target.closest('#vm')&&e.target.id!=='tg')$('vm').classList.remove('on')});
+setV(v)}
 /* ── הצעת סיבוב ── */
 try{if(!sessionStorage.getItem('rotx'))$('rot').classList.add('show')}catch(e){$('rot').classList.add('show')}
 $('rotx').addEventListener('click',()=>{$('rot').classList.remove('show');try{sessionStorage.setItem('rotx','1')}catch(e){}});
