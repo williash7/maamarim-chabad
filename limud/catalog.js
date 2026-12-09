@@ -38,5 +38,6 @@ window.CATALOG = [
 {"mid": 1478, "oldId": "ki-ata-neri-5747-g", "name": "ד\"ה כי אתה נרי, ה'תשמ\"ז", "yearNum": 5747, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
 {"mid": 1477, "oldId": "mai-chanukah-5747-g", "name": "ד\"ה מאי חנוכה, ה'תשמ\"ז", "yearNum": 5747, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
 {"mid": 1531, "oldId": "va-ata-5748-g", "name": "ד\"ה ואתה ברחמיך הרבים, ה'תשמ\"ח", "yearNum": 5748, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
-{"mid": null, "oldId": null, "name": "ד\"ה דבר אל אהרן ואמרת אליו, ה'תשי\"ג", "yearNum": 5713, "occasion": "ש\"פ מקץ · זאת חנוכה", "status": "new", "file": "48", "wid": 48, "added": true}
+{"mid": null, "oldId": null, "name": "ד\"ה דבר אל אהרן ואמרת אליו, ה'תשי\"ג", "yearNum": 5713, "occasion": "ש\"פ מקץ · זאת חנוכה", "status": "new", "file": "48", "wid": 48, "added": true},
+{"mid": null, "oldId": null, "name": "ד\"ה בכ\"ה בכסלו, ה'תשט\"ז", "yearNum": 5716, "occasion": "ש\"פ וישב · שבת חנוכה", "status": "new", "file": "120", "wid": 120, "added": true}
 ];
