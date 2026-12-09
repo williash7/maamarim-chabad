@@ -1,7 +1,7 @@
 // ספריית הלימוד המודרך. status: "new" = נבנה מחדש בתבנית (file = שם הקובץ בתיקייה m), "old" = עדיין רק בגרסה הישנה (oldId)
 window.CATALOG = [
 {"mid": 47, "oldId": "ner-chanukah-mitzvata-5713-g", "name": "ד\"ה נר חנוכה מצותה משתשקע החמה, ה'תשי\"ג", "yearNum": 5713, "occasion": "חנוכה", "status": "new", "file": "47", "wid": 47},
-{"mid": 71, "oldId": "tanu-rabanan-5714-g", "name": "ד\"ה ת\"ר נר חנוכה, ה'תשי\"ד", "yearNum": 5714, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
+{"mid": 71, "oldId": "tanu-rabanan-5714-g", "name": "ד\"ה ת\"ר נר חנוכה, ה'תשי\"ד", "yearNum": 5714, "occasion": "חנוכה", "status": "new", "file": "71", "wid": 71},
 {"mid": 94, "oldId": "bruk-sheasa-5715-g", "name": "ד\"ה ברוך שעשה נסים, ה'תשט\"ו", "yearNum": 5715, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
 {"mid": 150, "oldId": "veata-berachamecha-5717-g", "name": "ד\"ה ואתה ברחמיך הרבים, ה'תשי\"ז", "yearNum": 5717, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
 {"mid": 185, "oldId": "bkha-bechislev-5718-g", "name": "ד\"ה בכ\"ה בכסלו, ה'תשי\"ח", "yearNum": 5718, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
