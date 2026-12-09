@@ -41,5 +41,6 @@ window.CATALOG = [
 {"mid": null, "oldId": null, "name": "ד\"ה דבר אל אהרן ואמרת אליו, ה'תשי\"ג", "yearNum": 5713, "occasion": "ש\"פ מקץ · זאת חנוכה", "status": "new", "file": "48", "wid": 48, "added": true},
 {"mid": null, "oldId": null, "name": "ד\"ה בכ\"ה בכסלו, ה'תשט\"ז", "yearNum": 5716, "occasion": "ש\"פ וישב · שבת חנוכה", "status": "new", "file": "120", "wid": 120, "added": true},
 {"mid": null, "oldId": null, "name": "ד\"ה כי נר מצוה ותורה אור, ה'תשכ\"ב", "yearNum": 5722, "occasion": "ש\"פ מקץ · שבת חנוכה", "status": "new", "file": "312", "wid": 312, "added": true},
-{"mid": null, "oldId": null, "name": "ד\"ה ואתה ברחמיך, ה'תשכ\"ג", "yearNum": 5723, "occasion": "ש\"פ וישב · שבת חנוכה", "status": "new", "file": "349", "wid": 349, "added": true}
+{"mid": null, "oldId": null, "name": "ד\"ה ואתה ברחמיך, ה'תשכ\"ג", "yearNum": 5723, "occasion": "ש\"פ וישב · שבת חנוכה", "status": "new", "file": "349", "wid": 349, "added": true},
+{"mid": null, "oldId": null, "name": "ד\"ה להבין שרשן של הדברים הנ\"ל, ה'תשכ\"ג", "yearNum": 5723, "occasion": "ש\"פ מקץ · זאת חנוכה", "status": "new", "file": "350", "wid": 350, "added": true}
 ];
