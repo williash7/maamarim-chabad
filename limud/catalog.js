@@ -37,5 +37,6 @@ window.CATALOG = [
 {"mid": 1428, "oldId": "ner-chanukah-5746-g", "name": "ד\"ה נר חנוכה מצוה להניחה, ה'תשמ\"ו", "yearNum": 5746, "occasion": "חנוכה", "status": "new", "file": "1424", "wid": 1424},
 {"mid": 1478, "oldId": "ki-ata-neri-5747-g", "name": "ד\"ה כי אתה נרי, ה'תשמ\"ז", "yearNum": 5747, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
 {"mid": 1477, "oldId": "mai-chanukah-5747-g", "name": "ד\"ה מאי חנוכה, ה'תשמ\"ז", "yearNum": 5747, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
-{"mid": 1531, "oldId": "va-ata-5748-g", "name": "ד\"ה ואתה ברחמיך הרבים, ה'תשמ\"ח", "yearNum": 5748, "occasion": "חנוכה", "status": "old", "file": null, "wid": null}
+{"mid": 1531, "oldId": "va-ata-5748-g", "name": "ד\"ה ואתה ברחמיך הרבים, ה'תשמ\"ח", "yearNum": 5748, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
+{"mid": null, "oldId": null, "name": "ד\"ה דבר אל אהרן ואמרת אליו, ה'תשי\"ג", "yearNum": 5713, "occasion": "ש\"פ מקץ · זאת חנוכה", "status": "new", "file": "48", "wid": 48, "added": true}
 ];
