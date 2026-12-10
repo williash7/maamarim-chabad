@@ -11,7 +11,7 @@ window.CATALOG = [
 {"mid": 278, "oldId": "mizmor-shir-chanukat-5721-g", "name": "ד\"ה מזמור שיר חנוכת הבית, ה'תשכ\"א", "yearNum": 5721, "occasion": "חנוכה", "status": "new", "file": "278", "wid": 278},
 {"mid": 390, "oldId": "ner-chanukah-heichan-5724-g", "name": "ד\"ה נר חנוכה היכן מנח לה, ה׳תשכ״ד", "yearNum": 5724, "occasion": "חנוכה", "status": "new", "file": "390", "wid": 390},
 {"mid": 503, "oldId": "lhavin-nerot-5726-g", "name": "ד\"ה להבין ענין נרות חנוכה, ה'תשכ\"ו", "yearNum": 5726, "occasion": "חנוכה", "status": "new", "file": "503", "wid": 503},
-{"mid": 549, "oldId": "rani-vesimchi-a-5727-g", "name": "ד\"ה רני ושמחי בת ציון (א), ה'תשכ\"ז", "yearNum": 5727, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
+{"mid": 549, "oldId": "rani-vesimchi-a-5727-g", "name": "ד\"ה רני ושמחי בת ציון (א), ה'תשכ\"ז", "yearNum": 5727, "occasion": "חנוכה", "status": "new", "file": "549", "wid": 549},
 {"mid": 548, "oldId": "vayeshev-yaakov-5727-g", "name": "ד\"ה וישב יעקב, ה'תשכ\"ז", "yearNum": 5727, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
 {"mid": 594, "oldId": "rovos-es-rivam-5728-g", "name": "ד\"ה רבת את ריבם, ה'תשכ\"ח", "yearNum": 5728, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
 {"mid": 638, "oldId": "veal-hanisim-5729-g", "name": "ד\"ה ועל הנסים, ה'תשכ\"ט", "yearNum": 5729, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
