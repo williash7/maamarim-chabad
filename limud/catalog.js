@@ -49,5 +49,6 @@ window.CATALOG = [
 {"mid": null, "oldId": null, "name": "ד\"ה בכ\"ה בכסלו, ה'תש\"מ", "yearNum": 5740, "occasion": "מוצאי ש\"פ וישב · חנוכה", "status": "new", "file": "1130", "wid": 1130, "added": true},
 {"mid": null, "oldId": null, "name": "ד\"ה רני ושמחי, ה'תשמ\"א", "yearNum": 5741, "occasion": "ש\"פ מקץ · שבת חנוכה", "status": "new", "file": "1177", "wid": 1177, "added": true},
 {"mid": null, "oldId": null, "name": "ד\"ה רני ושמחי, ה'תשמ\"ה", "yearNum": 5745, "occasion": "ש\"פ מקץ · שבת חנוכה", "status": "new", "file": "1374", "wid": 1374, "added": true},
-{"mid": null, "oldId": null, "name": "ד\"ה ויהי מקץ, ה'תשל\"ג", "yearNum": 5733, "occasion": "ש\"פ מקץ", "status": "new", "file": "815", "wid": 815, "added": true}
+{"mid": null, "oldId": null, "name": "ד\"ה ויהי מקץ, ה'תשל\"ג", "yearNum": 5733, "occasion": "ש\"פ מקץ", "status": "new", "file": "815", "wid": 815, "added": true},
+{"mid": null, "oldId": null, "name": "ד\"ה ביום השמיני גו' זאת חנוכת, ה'תשמ\"ו", "yearNum": 5746, "occasion": "מוצאי ש\"פ מקץ · ליל זאת חנוכה", "status": "new", "file": "1425", "wid": 1425, "added": true}
 ];
