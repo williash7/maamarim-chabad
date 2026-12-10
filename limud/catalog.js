@@ -9,7 +9,7 @@ window.CATALOG = [
 {"mid": 244, "oldId": "ner-chanukah-5720-g", "name": "ד\"ה נר חנוכה מצוה להניחה, ה'תש\"כ", "yearNum": 5720, "occasion": "חנוכה", "status": "new", "file": "244", "wid": 244},
 {"mid": 277, "oldId": "david-melech-5721-g", "name": "ד\"ה דוד מלך ישראל, ה'תשכ\"א", "yearNum": 5721, "occasion": "חנוכה", "status": "new", "file": "277", "wid": 277},
 {"mid": 278, "oldId": "mizmor-shir-chanukat-5721-g", "name": "ד\"ה מזמור שיר חנוכת הבית, ה'תשכ\"א", "yearNum": 5721, "occasion": "חנוכה", "status": "new", "file": "278", "wid": 278},
-{"mid": 390, "oldId": "ner-chanukah-heichan-5724-g", "name": "ד\"ה נר חנוכה היכן מנח לה, ה׳תשכ״ד", "yearNum": 5724, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
+{"mid": 390, "oldId": "ner-chanukah-heichan-5724-g", "name": "ד\"ה נר חנוכה היכן מנח לה, ה׳תשכ״ד", "yearNum": 5724, "occasion": "חנוכה", "status": "new", "file": "390", "wid": 390},
 {"mid": 503, "oldId": "lhavin-nerot-5726-g", "name": "ד\"ה להבין ענין נרות חנוכה, ה'תשכ\"ו", "yearNum": 5726, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
 {"mid": 549, "oldId": "rani-vesimchi-a-5727-g", "name": "ד\"ה רני ושמחי בת ציון (א), ה'תשכ\"ז", "yearNum": 5727, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
 {"mid": 548, "oldId": "vayeshev-yaakov-5727-g", "name": "ד\"ה וישב יעקב, ה'תשכ\"ז", "yearNum": 5727, "occasion": "חנוכה", "status": "old", "file": null, "wid": null},
