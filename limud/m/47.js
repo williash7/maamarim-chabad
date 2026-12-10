@@ -2418,7 +2418,7 @@ shemesh:(p,H)=>{const C=H.C,q=W(H,p,.03,.12,.25,.32),a=H.s(p,.25,.4),dn=H.s(p,.5
  +`<line x1="120" y1="160" x2="520" y2="160" stroke="${C.violet}" stroke-width="2" stroke-dasharray="7 6" opacity="${H.s(p,.45,.55)}"/>`+H.t(560,165,'פרסא',{s:14,c:C.violet,o:H.s(p,.45,.55)})
  +H.box(170,180,300,56,'עולמות בי"ע','עולמות בפשיטות · אלקות בהתחדשות',p>=.5&&p<.78,H.s(p,.5,.62))
  +H.ground(290)+H.t(320,318,'עוה"ז התחתון',{s:15,c:C.dim})
- +`<g opacity="${a}">${H.glow(90,sy,40+70*zr,a*(.6+.4*zr))}${H.sun(90,sy,sr,so)}</g>`+H.t(90,72,'שמש = הוי\'',{s:15,w:700,c:C.gold,o:a})
+ +H.arrow(90,84,90,sy,a*(.5+.5*so),C.gold)+H.t(90,72,'שמש = הוי\'',{s:15,w:700,c:C.gold,o:a})
  +H.t(320,360,'שקיעה וזריחה – שני הפכים?',{s:17,c:C.dim,o:q})
  +H.t(320,360,'דוקא כאן נעשית דירה לו ית\' בתחתונים',{s:17,w:700,c:C.gold,o:zr})
  +H.t(320,392,'ובשקיעתה – עיקר הזריחה',{s:15,c:C.dim,o:H.s(p,.88,1)})},
@@ -2438,9 +2438,9 @@ atzilut:(p,H)=>{const C=H.C,fl=[0,1,2,3].map(i=>H.s(p,.02+i*.035,.05+i*.035)),gm
 yesh:(p,H)=>{const C=H.C,r=H.s(p,.22,.35),y=H.s(p,.36,.5),nn=W(H,p,.55,.62,.7,.76),kz=H.s(p,.7,.82),jp=H.s(p,.84,.97);
  const rays=[-40,-20,0,20,40].map(d=>`<line x1="475" y1="132" x2="${475+d}" y2="228" stroke="${C.gold}" stroke-width="3" opacity=".6"/>`).join('');
  return H.t(320,42,'אור ויש',{s:24,w:800})+`<line x1="320" y1="70" x2="320" y2="290" stroke="${C.dim}" stroke-dasharray="6 6" opacity=".4"/>`
- +`<g opacity="${r}">${H.glow(475,110,60)}<circle cx="475" cy="110" r="22" fill="#ffc65a"/>${rays}<rect x="425" y="226" width="100" height="10" rx="5" fill="${C.gold}" opacity=".7"/></g>`
+ +`<g opacity="${r}">${H.arrow(475,132,475,78,1,C.gold)}${rays}<rect x="425" y="226" width="100" height="10" rx="5" fill="${C.gold}" opacity=".7"/></g>`
  +H.t(545,115,'המאור',{s:14,c:C.dim,o:r,a:'end'})+H.t(475,262,'אור – מגלה את מקורו',{s:16,w:700,c:C.gold,o:r})
- +`<g opacity="${y}"><circle cx="165" cy="110" r="20" fill="#ffc65a" opacity=".35"/><rect x="80" y="148" width="170" height="10" rx="5" fill="${C.violet}" opacity=".8"/><rect x="128" y="178" width="74" height="58" rx="8" fill="${kz>.5?'rgba(246,195,91,.35)':'#33407a'}" stroke="${kz>.5?C.gold:'rgba(255,255,255,.2)'}"/></g>`
+ +`<g opacity="${y}"><rect x="80" y="148" width="170" height="10" rx="5" fill="${C.violet}" opacity=".8"/><rect x="128" y="178" width="74" height="58" rx="8" fill="${kz>.5?'rgba(246,195,91,.35)':'#33407a'}" stroke="${kz>.5?C.gold:'rgba(255,255,255,.2)'}"/></g>`
  +H.t(165,214,'יש',{s:20,w:800,o:y})+H.t(258,158,'העלם',{s:13,c:C.violet,o:y,a:'end'})
  +H.t(165,262,'יש – אינו מגלה את מקורו',{s:16,w:700,c:C.blue,o:y})
  +`<g opacity="${nn}">${H.candle(440,300,34,1,0,.8)}${H.candle(520,300,34,1,.3,.8)}</g>`+H.arrow(456,318,500,318,nn*.8)+H.t(480,362,'מדליק נר מנר – לא נחסר',{s:14,c:C.dim,o:nn})
@@ -2454,7 +2454,7 @@ avoda:(p,H)=>{const C=H.C,a=H.s(p,.02,.1),b=H.s(p,.08,.2),c=H.s(p,.18,.32),ks=H.
  +H.arrow(462,140,382,140,b)
  +`<rect x="270" y="100" width="100" height="80" rx="10" fill="none" stroke="${C.blue}" stroke-width="2" stroke-dasharray="6 5" opacity="${b}"/>`+H.t(320,147,'אין',{s:20,w:800,c:C.blue,o:b})+H.t(320,212,'ביטול היש אל האין',{s:14,c:C.dim,o:b})
  +H.arrow(262,140,182,140,c)
- +`<g opacity="${c}">${H.glow(120,140,70,c)}<rect x="70" y="100" width="100" height="80" rx="10" fill="rgba(246,195,91,.3)" stroke="${C.gold}"/></g>`+H.t(120,147,'יש האמיתי',{s:16,w:800,c:C.gold,o:c})+H.t(120,212,'המשכת העצמות',{s:14,c:C.dim,o:c})
+ +`<g opacity="${c}"><rect x="70" y="100" width="100" height="80" rx="10" fill="rgba(246,195,91,.3)" stroke="${C.gold}"/></g>`+H.t(120,147,'יש האמיתי',{s:16,w:800,c:C.gold,o:c})+H.t(120,212,'המשכת העצמות',{s:14,c:C.dim,o:c})
  +H.t(320,236,'קריאת שמע – "אחד"',{s:15,w:700,c:C.blue,o:ks})+H.t(120,236,'שמו"ע – "ברוך אתה"',{s:15,w:700,c:C.gold,o:sm})
  +`<line x1="120" y1="320" x2="520" y2="320" stroke="${C.gold}" stroke-opacity=".35" opacity="${z}"/>`
  +`<g opacity="${z}"><circle cx="220" cy="320" r="20" fill="#ffc65a" opacity=".7"/><rect x="190" y="321" width="60" height="24" fill="#0f1533"/></g>`+H.t(220,362,'שם – תוקף הזריחה',{s:14,c:C.dim,o:z})
