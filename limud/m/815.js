@@ -2276,7 +2276,7 @@ trust:(p,H)=>{const C=H.C,a=H.s(p,.3,.45),x=H.s(p,.45,.53),r=H.s(p,.55,.72),y=H.
  +`<path d="M40,260 L115,130 L190,260 Z" fill="#4a3f2c"/><path d="M115,130 L190,260 H132 Z" fill="#5d5038"/>`+H.t(115,288,'רהב – מצרים',{s:16,c:C.dim})
  +H.arrow(236,215,180,215,a*(1-.5*x),C.dim,'6 5')+H.t(208,166,'"זכרתני"',{s:14,c:C.dim,o:a})
  +`<g opacity="${x}" stroke="#ff8f8f" stroke-width="5"><line x1="196" y1="203" x2="220" y2="227"/><line x1="220" y1="203" x2="196" y2="227"/></g>`
- +H.sun(535,140,30,.3+.7*r)+H.arrow(404,200,484,160,r,C.gold)+H.t(535,236,'מבטחו בה\'',{s:17,w:700,c:C.gold,o:r})
+ +H.arrow(320,172,320,62,r,C.gold)+H.t(385,124,'מבטחו בה\'',{s:17,w:700,c:C.gold,o:r})
  +[0,1].map(i=>`<g opacity="${H.s(y,i*.5,i*.5+.5)}"><rect x="${330-i*90}" y="306" width="70" height="56" rx="8" fill="rgba(246,195,91,.18)" stroke="${C.gold}"/>${H.t(365-i*90,340,'שנה',{s:17,w:700})}</g>`).join('')
  +H.t(320,392,'ועוד שתי שנים בכלא',{s:17,c:C.gold,o:y})},
 
@@ -2355,16 +2355,16 @@ storm:(p,H)=>{const C=H.C,a=H.s(p,.1,.25),b=H.s(p,.26,.42),wd=H.s(p,.45,.78),e=H
 measured:(p,H)=>{const C=H.C,f=H.s(p,.16,.5),dr=H.s(p,.72,.92),cov=H.s(p,.28,.42),e=H.s(p,.9,1),lev=H.l(0,130,f)*(1-dr);
  const ves=(x,l)=>`<rect x="${x-55}" y="${330-lev}" width="110" height="${lev}" fill="${C.gold}" opacity=".75"/><path d="M${x-55},180 V330 H${x+55} V180" fill="none" stroke="${C.text}" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<line x1="${x-55}" y1="${300-i*28}" x2="${x-40}" y2="${300-i*28}" stroke="${C.text}" stroke-width="2"/>`).join('')}`+H.t(x,358,l,{s:18,w:700});
  return H.t(320,40,e>.4?'זהו "קץ הימים"':'תענוג לפי מידת השכל',{s:23,w:800,c:e>.4?C.dim:C.text})
- +H.sun(320,112,28,.35)+`<g opacity="${cov}"><ellipse cx="320" cy="116" rx="92" ry="26" fill="#2a3266"/></g>`+H.t(320,122,'התענוג העצמי – לא נתגלה',{s:14,c:C.text,o:cov})
+ +H.arrow(320,178,320,72,cov*.8,C.dim,'5 6')+H.t(435,112,'התענוג העצמי',{s:16,w:700,o:cov})+H.t(435,134,'לא נתגלה',{s:14,c:C.dim,o:cov})
  +ves(450,'חכמה')+ves(190,'בינה')
  +H.t(320,250,'מדוד',{s:17,c:C.teal,o:H.s(p,.52,.62)})+H.t(320,274,'ומוגבל',{s:17,c:C.teal,o:H.s(p,.52,.62)})
  +H.t(320,398,'התענוג נגמר, ונשארת עבודת אתכפיא',{s:17,w:700,o:e})},
 
 rightend:(p,H)=>{const C=H.C,a=H.s(p,.02,.14),ar=H.s(p,.12,.24),b=H.s(p,.22,.36),ft=H.s(p,.44,.78),at=H.s(p,.8,.95);
- const u=H.s(ft,0,.25),v=H.s(ft,.25,.65),z=H.s(ft,.65,1),fx=z>0?H.l(22,256,z):H.l(85,22,u),fy=z>0?118:v>0?H.l(310,118,v):H.l(350,310,u);
+ const u=H.s(ft,0,.25),v=H.s(ft,.25,.65),z=H.s(ft,.65,1),fx=z>0?H.l(22,150,z):H.l(85,22,u),fy=z>0?118:v>0?H.l(310,118,v):H.l(350,310,u);
  return `<rect x="320" y="0" width="320" height="420" fill="${C.gold}" opacity="${.05+.1*b}"/><rect x="0" y="0" width="320" height="420" fill="#03040c" opacity="${.5*(1-at)}"/>`
  +H.t(320,40,b>.5?'הקץ האחד הוא הדרך אל הקץ השני':'אמנם – לאחר שמסיים עבודה זו...',{s:21,w:800,c:b>.5?C.gold:C.text})
- +H.glow(320,118,85*at,at)+`<circle cx="320" cy="118" r="46" fill="#6b5a2a" stroke="${C.gold}" stroke-width="2" opacity="${.15+.85*at}"/>`+H.t(320,118,'עתיק',{s:19,w:800,o:.3+.7*at})+H.t(320,138,'אין שמאל',{s:12,o:at})
+ +H.arrow(320,202,320,142,at,C.gold)+H.t(320,100,'עתיק',{s:22,w:800,c:C.gold,o:.25+.75*at})+H.t(320,124,'"לית שמאלא" – אין שמאל',{s:14,o:at})
  +H.box(40,206,190,74,'קץ הימים','אתכפיא – כפייה',b<.5,a)+H.box(410,206,190,74,'קץ הימין','אתהפכא – הפיכה',b>=.5,.25+.75*b)
  +H.arrow(236,243,404,243,ar,C.gold)+H.t(320,232,'"זה גופא"',{s:15,c:C.gold,o:ar})+H.t(320,268,'נותן את הכוח',{s:14,c:C.gold,o:ar})
  +H.t(85,388,'השוק',{s:14,c:C.dim,o:H.s(p,.4,.5)})+`<g opacity="${H.s(p,.4,.46)}">${H.glow(fx,fy,26,ft)}<circle cx="${fx}" cy="${fy}" r="9" fill="${ft>.6?C.gold:'#8a90a8'}"/></g>`+H.t(390,360,'"עד שתכלה רגל מן השוק"',{s:17,o:H.s(p,.44,.56)})+H.t(390,386,'הרגל השמאלית עולה',{s:15,c:C.teal,o:H.s(p,.6,.72)})},
@@ -2381,23 +2381,20 @@ throne:(p,H)=>{const C=H.C,w=H.s(p,.15,.35),op=H.s(p,.45,.65),cr=H.s(p,.58,.74),
  +H.t(320,396,'"כל ישראל נקראו על שם יוסף"',{s:16,c:C.gold,o:all})},
 
 union:(p,H)=>{const C=H.C,n=H.s(p,.03,.14),j=H.s(p,.3,.46),w=H.s(p,.48,.56),bl=H.s(p,.6,.68),mg=H.s(p,.74,.82),e=H.s(p,.9,1);
- const x1=H.l(500,395,j),x2=H.l(140,245,j);let bs='';for(let i=0;i<7;i++){const gap=H.l(8,0,mg);bs+=`<rect x="${320+(280+6*gap)/2-40-i*(40+gap)}" y="318" width="${40+mg*.6}" height="36" rx="${6*(1-mg)}" fill="${C.teal}"/>`}
+ const x1=H.l(520,405,j),x2=H.l(120,235,j);let bs='';for(let i=0;i<7;i++){const gap=H.l(8,0,mg);bs+=`<rect x="${320+(280+6*gap)/2-40-i*(40+gap)}" y="318" width="${40+mg*.6}" height="36" rx="${6*(1-mg)}" fill="${C.teal}"/>`}
  return H.t(320,40,w>.5?'"שנתים" – תיבה אחת':'ימים עליונים וימים תחתונים',{s:23,w:800,c:w>.5?C.gold:C.text})
- +`<circle cx="${x1}" cy="180" r="100" fill="${C.blue}" opacity="${.28*n}"/><circle cx="${x2}" cy="180" r="100" fill="${C.gold}" opacity="${.28*n}"/><circle cx="${x1}" cy="180" r="100" fill="none" stroke="${C.blue}" stroke-width="2" opacity="${n}"/><circle cx="${x2}" cy="180" r="100" fill="none" stroke="${C.gold}" stroke-width="2" opacity="${n}"/>`
- +H.t(x1+H.l(0,28,j),170,'יומין עילאין',{s:16,w:700,o:n})+H.t(x1+H.l(0,28,j),194,'ז"א',{s:15,o:n})+H.t(x1+H.l(0,28,j),216,'למעלה מהזמן',{s:13,c:C.dim,o:n})
- +H.t(x2-H.l(0,28,j),170,'יומין תתאין',{s:16,w:700,o:n})+H.t(x2-H.l(0,28,j),194,'מלכות',{s:15,o:n})+H.t(x2-H.l(0,28,j),216,'בתוך הזמן',{s:13,c:C.dim,o:n})
- +H.t(320,186,'יחוד',{s:17,w:800,c:C.gold,o:j>.95?1:0})
+ +H.box(x1-85,130,170,90,'יומין עילאין','ז"א · למעלה מהזמן',j>.95,n)+H.box(x2-85,130,170,90,'יומין תתאין','מלכות · בתוך הזמן',j>.95,n)
+ +H.t(320,256,'יחוד',{s:20,w:800,c:C.gold,o:j>.95?1:0})
  +`<g opacity="${bl}">${bs}</g>`+H.t(320,306,mg>.5?'יחידה אחת':'שבעה ימים',{s:14,c:C.dim,o:bl})
  +H.t(320,392,'הכול נמצא כבר ברגע הראשון',{s:17,w:700,c:C.gold,o:e})},
 
 future:(p,H)=>{const C=H.C,sv=H.s(p,.05,.25),up=H.s(p,.3,.55),gl=H.s(p,.6,.85),e=H.s(p,.88,1),y=H.l(368,196,up);
  const wave=(yy,o)=>`<path d="M0,${yy} ${Array.from({length:8},()=>`q20,-12 40,0 t40,0`).join(' ')} V${yy+64} H0 Z" fill="${C.blue}" opacity="${o}"/>`;
- const rays=Array.from({length:14},(_,i)=>{const a=Math.PI+(i+.5)/14*Math.PI;return `<line x1="${320+62*Math.cos(a)}" y1="${176+62*Math.sin(a)}" x2="${320+(62+50*gl)*Math.cos(a)}" y2="${176+(62+50*gl)*Math.sin(a)}" stroke="${C.gold}" stroke-width="4" stroke-linecap="round" opacity="${gl}"/>`}).join('');
- return rays+wave(270,.55)+`<rect x="0" y="330" width="640" height="90" fill="#2c2440"/>`
+ return wave(270,.55)+H.arrow(320,150,320,60,gl,C.gold)+`<rect x="0" y="330" width="640" height="90" fill="#2c2440"/>`
  +Array.from({length:7},(_,i)=>{const x=575-i*85,o=H.s(sv,i*.1,i*.1+.3);return i===3?'':H.flame(x,H.l(300,244,o),.8,i*.1,o)}).join('')
- +H.glow(320,y-14,70,.4+.6*gl)+`<path d="M286,${y} l-6,-44 l22,20 l18,-30 l18,30 l22,-20 l-6,44 Z" fill="${C.gold}"/>`
+ +H.box(250,y-40,140,48,'המקבל','',1)
  +H.t(320,36,gl>.5?'"אתפריעו כל נהורין"':'"נקבה תסובב גבר"',{s:23,w:800,c:gl>.5?C.gold:C.text})
- +H.t(540,312,'היאור – המשפיע',{s:15,w:700})+H.t(up>.5?445:430,up>.5?196:372,'המקבל',{s:16,w:700,c:C.gold})
+ +H.t(540,312,'היאור – המשפיע',{s:15,w:700})
  +H.t(130,196,'"על היאור"',{s:19,w:700,c:C.teal,o:H.s(p,.5,.6)})
  +H.t(320,402,'בביאת משיח צדקנו, בקרוב ממש',{s:18,w:700,c:C.gold,o:e})}
 };
