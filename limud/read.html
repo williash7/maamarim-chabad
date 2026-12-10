@@ -57,7 +57,12 @@ h1,h2,h3{text-wrap:balance;margin:0}
 .hero .date{color:var(--gold);font-size:15px;margin-top:14px}
 .hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.08;margin-top:6px;color:#fbf3df}
 .hero .sub{color:#c7cdee;max-width:640px;margin:12px auto 0;font-size:17px}
-.hero .down{display:inline-block;margin-top:18px;color:var(--gold);text-decoration:none;font-size:14px}
+.nus{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:18px auto 0;font-size:15px;color:#c7cdee}
+.nus a{padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#f1f3fb;text-decoration:none;line-height:1.3}
+.nus a.on{background:var(--gold);border-color:var(--gold);color:#0d1124;font-weight:650}
+.nus a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.vm .nus{justify-content:flex-start;margin:8px 0 2px}.vm .nus span{display:none}
+.hero .down{display:block;width:max-content;margin:18px auto 0;color:var(--gold);text-decoration:none;font-size:14px}
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.3s ease-in-out infinite}
 .gl{animation:glow 2.6s ease-in-out infinite}
 </style>
@@ -250,6 +255,16 @@ return {C,c,s,l,t,flame,candle,sun,glow,door,mezuzah,ground,arrow,box,wrap,esc};
 const ID=(new URLSearchParams(location.search).get("m")||"").replace(/[^a-z0-9-]/gi,"");
 const sc=document.createElement("script");sc.src="m/"+ID+".js";sc.onload=()=>render(window.MAAMAR);sc.onerror=()=>{document.getElementById("flow").innerHTML='<p style="padding:40px 0">המאמר לא נמצא. <a href="./">חזרה לספרייה</a></p>'};document.body.appendChild(sc);
 function render(M){
+/* ── בחירת נוסח: M.alt הוא נוסח נוסף של אותו מאמר. שורה בו מפנה לביאורי הנוסח הראשי ("s1.2" או "s1.2.0"), או מביאה ביאור חדש ── */
+let NUS='';
+if(M.alt){const A=M.alt;let v='main';try{v=localStorage.getItem('limudNusach')||'main'}catch(e){}
+ const qn=new URLSearchParams(location.search).get('n');if(qn==='main'||qn==='alt'){v=qn;try{localStorage.setItem('limudNusach',v)}catch(e){}}
+ const L=k=>`?m=${ID}&n=${k}`,lb={main:A.mainLabel,alt:A.label};
+ NUS='<div class="nus" role="group" aria-label="בחירת נוסח"><span>נוסח המאמר:</span>'+['main','alt'].map(k=>`<a href="${L(k)}"${k===v?' class="on" aria-current="true"':''}></a>`).join('')+'</div>';
+ NUS={html:NUS,labels:[lb.main,lb.alt],cur:v};
+ if(v==='alt'){const G=Object.fromEntries(M.steps.map(x=>[x.id,x])),R=u=>{if(typeof u!=='string')return [u];const[x,y,z]=u.split('.'),ln=G[x]&&G[x].lines[y];return ln?(z===undefined?ln.g:[ln.g[z]].filter(Boolean)):[]};
+  const st=A.steps.map(x=>({...x,lines:x.lines.map(l=>({t:l.t,hl:l.hl,g:l.u.flatMap(R)}))}));
+  M={...M,...A,steps:st,scenes:M.scenes,site:M.site}}}
 document.title=M.title+" "+M.year+" – לימוד מודרך";
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -283,7 +298,8 @@ const SC={
 const svg=(k,w=150,h=100)=>`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${SC[k]||''}</svg>`;
 /* ── ראש הדף ── */
 const stars=Array.from({length:34},(_,i)=>`<circle cx="${(i*137.5+23)%420}" cy="${(i*71.3+11)%90}" r="${(i%3)*.5+.7}" fill="#fff" opacity="${.35+(i%4)*.15}"/>`).join('');
-$('hero').innerHTML=`<svg viewBox="0 0 420 170" aria-hidden="true">${stars}<rect x="70" y="142" width="280" height="7" rx="3.5" fill="#f2c14e"/>${Array.from({length:8},(_,i)=>{const x=95+i*33.5-(i>3?0:0);return `<rect x="${x-6}" y="${100}" width="12" height="42" rx="3" fill="#f6eedb"/>${fl(x,98,1.35,i*.17)}`}).join('')}<rect x="204" y="78" width="12" height="22" rx="3" fill="#f6eedb" opacity="0"/></svg><div class="date">${E(M.dateLine||M.year)}</div><h1>${E(M.fullTitle)}</h1><p class="sub">${E(M.lead)}</p><a class="down" href="#s1">התחילו ללמוד ↓</a>`;
+$('hero').innerHTML=`<svg viewBox="0 0 420 170" aria-hidden="true">${stars}<rect x="70" y="142" width="280" height="7" rx="3.5" fill="#f2c14e"/>${Array.from({length:8},(_,i)=>{const x=95+i*33.5-(i>3?0:0);return `<rect x="${x-6}" y="${100}" width="12" height="42" rx="3" fill="#f6eedb"/>${fl(x,98,1.35,i*.17)}`}).join('')}<rect x="204" y="78" width="12" height="22" rx="3" fill="#f6eedb" opacity="0"/></svg><div class="date">${E(M.dateLine||M.year)}</div><h1>${E(M.fullTitle)}</h1><p class="sub">${E(M.lead)}</p>${NUS?NUS.html:''}<a class="down" href="#s1">התחילו ללמוד ↓</a>`;
+if(NUS){document.querySelectorAll('.nus a').forEach((x,i)=>x.textContent=NUS.labels[i]);const h=document.createElement('div');h.innerHTML='<h4 style="margin-top:14px">נוסח המאמר</h4>'+NUS.html;h.querySelectorAll('.nus a').forEach((x,i)=>x.textContent=NUS.labels[i]);$('vm').appendChild(h)}
 $('lead').textContent='לשון המאמר המלאה מימין, ומול כל שורה הביאור שלה משמאל: המקורות במלואם עם רש"י, השאלות שעולות מהם, כרטיס לכל ספר והסבר בלשון פשוטה.';
 if(M.site){const S=M.site;$('sitebox').innerHTML=(S.topics?`<div class="sbox"><h3>נושאי המאמר</h3><div class="by">ר' לוי ג'ייקובסון</div><ol class="serif">${S.topics.map(x=>`<li>${E(x)}</li>`).join('')}</ol></div>`:'')+(S.summary?`<div class="sbox"><h3>תקציר המאמר</h3><div class="by">ר' שניאור זלמן פרקש</div><p class="serif" style="margin:0">${E(S.summary)}</p></div>`:'')+(S.sayings?`<div class="sbox"><h3>פתגמים וביטויים</h3><div class="by">ר' לוי ג'ייקובסון</div>${S.sayings.map(x=>`<blockquote>${E(x)}</blockquote>`).join('')}</div>`:'')+(S.background?`<div class="sbox"><h3>רקע</h3><div class="by">ר' שניאור זלמן פרקש</div><p class="serif" style="margin:0">${E(S.background)}</p></div>`:'')+(S.links?`<div class="sbox"><h3>קישורים</h3><ul>${S.links.map(([t,u])=>`<li><a href="${E(u)}">${E(t)}</a></li>`).join('')}</ul></div>`:'')}else{$('site').remove()}
 if(M.site&&M.site.category)M.info.push(["סוג",M.site.category]);
