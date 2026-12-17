@@ -53,5 +53,6 @@ window.CATALOG = [
 {"mid": null, "oldId": null, "name": "ד\"ה ביום השמיני גו' זאת חנוכת, ה'תשמ\"ו", "yearNum": 5746, "occasion": "מוצאי ש\"פ מקץ · ליל זאת חנוכה", "status": "new", "file": "1425", "wid": 1425, "added": true, "steps": 16, "cat": "מתאים למתחילים"},
 {"mid": null, "oldId": null, "name": "ד\"ה ויגש אליו יהודה, ה'תשכ\"ה", "yearNum": 5725, "occasion": "ש\"פ ויגש · ז' טבת · ה' טבת", "status": "new", "file": "443", "wid": 443, "added": true, "steps": 15, "cat": "יותר עמוק"},
 {"mid": null, "oldId": null, "name": "ד\"ה ודוד עבדי נשיא להם לעולם, ה'תשל\"ב", "yearNum": 5732, "occasion": "ש\"פ ויגש · ז' טבת · ה' טבת", "status": "new", "file": "770", "wid": 770, "added": true, "steps": 15, "cat": "יותר עמוק"},
-{"mid": null, "oldId": null, "name": "ד\"ה ויגש אליו יהודה, ה'תשכ\"ט", "yearNum": 5729, "occasion": "ש\"פ ויגש · ז' טבת", "status": "new", "file": "638", "wid": 638, "added": true, "steps": 12, "cat": "מתאים למתחילים", "alt": 1}
+{"mid": null, "oldId": null, "name": "ד\"ה ויגש אליו יהודה, ה'תשכ\"ט", "yearNum": 5729, "occasion": "ש\"פ ויגש · ז' טבת", "status": "new", "file": "638", "wid": 638, "added": true, "steps": 12, "cat": "מתאים למתחילים", "alt": 1},
+{"mid": null, "oldId": null, "name": "שיחת ש\"פ ויגש, ה'תשמ\"ז (ספר השיחות, מוגה)", "yearNum": 5747, "occasion": "ש\"פ ויגש", "status": "new", "file": "sicha-vayigash-5747", "wid": null, "added": true}
 ];
