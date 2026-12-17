@@ -2,75 +2,259 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0d1124">
-<title>לימוד מודרך – מאמרי הרבי</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1015" media="(prefers-color-scheme: dark)">
+<title>מאמרי הרבי – לימוד מודרך</title>
 <link rel="icon" href="../icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;650;800&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;650;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css">
+<script src="store.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0d1124;--paper:#141a35;--ink:#f1f3fb;--dim:#c3c9e0;--mute:#8f97b8;--line:rgba(255,255,255,.12);--gold:#f2c14e;--blue:#7aa7ff}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif}
-.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,14px) 60px}
-header{text-align:center;padding:34px 0 10px}
-header h1{font-size:clamp(30px,5vw,44px);margin:10px 0 4px}
-header p{color:var(--dim);margin:0 auto;max-width:560px}
-.bar{height:8px;border-radius:4px;background:var(--paper);overflow:hidden;margin:18px auto 6px;max-width:420px}
-.bar i{display:block;height:100%;background:var(--gold)}
-.pg{color:var(--mute);font-size:14px}
-.filt{display:flex;gap:8px;justify-content:center;margin:18px 0 4px;flex-wrap:wrap}
-.filt button{font:inherit;font-size:14px;color:var(--dim);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;min-height:38px}
-.filt button[aria-pressed=true]{border-color:var(--gold);color:var(--ink)}
-h2{font-size:18px;color:var(--gold);margin:28px 0 10px;font-weight:650}
-.list{display:grid;gap:10px}
-.c{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 16px;color:var(--ink);text-decoration:none}
-.c.new{border-color:rgba(242,193,78,.45)}
-.c h3{margin:0;font-size:17.5px;font-weight:650}
-.c small{color:var(--mute);font-size:13px}
-.b{font-size:12.5px;border-radius:999px;padding:4px 10px;white-space:nowrap}
-.new .b{background:rgba(242,193,78,.18);color:var(--gold)}
-.old .b{background:rgba(255,255,255,.06);color:var(--mute)}
-.ft{color:var(--mute);font-size:13.5px;margin-top:36px;text-align:center}
-.ft a{color:var(--blue)}
-.fl{transform-box:fill-box;transform-origin:50% 100%;animation:f 1.3s ease-in-out infinite}
-@keyframes f{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.1) skewX(-3deg)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+/* ── סרגל עליון ── */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.sc{border-bottom-color:var(--line)}
+.topin{display:flex;align-items:center;gap:12px;height:64px}
+.topin .sp{flex:1}
+.today{color:var(--mute);font-size:14px;white-space:nowrap}
+@media (max-width:560px){.today{display:none}}
+
+/* ── המאמר לשבוע ── */
+.hello{padding:26px 0 14px}
+.hello h1{font-size:clamp(26px,4vw,36px);font-weight:800;letter-spacing:-.01em}
+.hello p{margin:4px 0 0;color:var(--ink2);font-size:16.5px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;animation:fade .5s ease both}
+.hero .txt{padding:clamp(22px,3.4vw,40px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.hero .kick{display:flex;flex-wrap:wrap;gap:8px}
+.hero h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;font-weight:800;letter-spacing:-.015em}
+.hero h2 small{display:block;font-size:.5em;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:8px}
+.hero .lead{color:var(--ink2);font-size:17px;line-height:1.7;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}.hero .cta .btn{flex:none}
+.hero .pv{position:relative;background:#0a0c12;min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.hero .pv .sv{display:grid;place-items:center;padding:20px 20px 12px}
+.hero .pv svg{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 0 0 1px rgba(255,255,255,.06)}
+.hero .pv .cap{color:#aeb6c8;font-size:13.5px;padding:0 22px 18px;display:flex;justify-content:space-between;gap:10px}
+.hero .pv .cap b{color:#eef1f7;font-weight:650}
+.hero .pv .dots{display:flex;gap:4px;align-items:center}
+.hero .pv .dots i{width:6px;height:6px;border-radius:3px;background:#3a4152;transition:all .3s}
+.hero .pv .dots i.on{width:16px;background:#f0c060}
+.more{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:14px;margin-top:2px}
+.more a{color:var(--ink2);text-decoration:none;border-bottom:1px dashed var(--line2)}
+@media (max-width:820px){.hero{grid-template-columns:1fr}.hero .pv{order:-1;min-height:0}.hero .pv .sv{padding:14px 14px 6px}}
+
+/* ── המשך + התקדמות ── */
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
+@media (max-width:820px){.duo{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px}
+.card .lb{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:7px}
+.card .lb svg{width:16px;height:16px}
+.cont{display:flex;flex-direction:column;gap:12px}
+.cont h3{font-size:20px;line-height:1.3}
+.cont p{margin:0;color:var(--ink2);font-size:15px}
+.bar{height:8px;background:var(--card2);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .6s}
+.row2{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pct{font-size:13.5px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card2);border-radius:14px;padding:12px 12px 10px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--ink2)}
+.stat.fire b{color:var(--gold)}
+.week{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.week i{width:30px;height:30px;border-radius:9px;background:var(--card2);display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--mute)}
+.week i.on{background:var(--acc);color:var(--acci)}
+.week i.td{box-shadow:inset 0 0 0 2px var(--acc)}
+
+/* ── ספרייה ── */
+.lib{padding:44px 0 20px}
+.lhead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.lhead h2{font-size:clamp(24px,3vw,30px);font-weight:800}
+.lhead p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.search{position:relative;flex:1;max-width:420px;min-width:240px}
+.search input{width:100%;height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font:inherit;font-size:16px;padding:0 44px 0 14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--accs)}
+.search svg{position:absolute;right:14px;top:14px;width:20px;height:20px;color:var(--mute)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;margin-bottom:6px}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink2);font-size:14.5px;cursor:pointer;transition:all .15s}
+.filters button:hover{border-color:var(--ink2)}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filters .sep{flex:none;width:1px;background:var(--line2);margin:6px 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.m{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s,border-color .2s;animation:fade .4s ease both;position:relative}
+.m:hover{transform:translateY(-2px);box-shadow:var(--shadow2);border-color:var(--line2)}
+.m .yr{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.m h3{font-family:var(--serif);font-size:21px;line-height:1.3;font-weight:700}
+.m .oc{font-size:14px;color:var(--ink2);margin-top:-4px}
+.m .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.m .bar{height:5px;margin-top:2px}
+.m.old{background:transparent;box-shadow:none;border-style:dashed}
+.m.old h3{color:var(--ink2)}
+.m .done{color:var(--teal);font-weight:650;font-size:13px;display:flex;align-items:center;gap:4px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:40px 0}
+.ft{color:var(--mute);font-size:14px;padding:30px 0 56px;border-top:1px solid var(--line);margin-top:40px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+.ft a{color:var(--ink2)}
+.prog{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--mute)}
+.prog .bar{width:120px;height:6px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-<svg viewBox="0 0 200 60" width="200" height="60" aria-hidden="true" id="hc"></svg>
-<h1>לימוד מודרך במאמרי הרבי</h1>
-<p>לשון המאמר המלאה, ומול כל שורה – המקורות, השאלות וההסבר.</p>
-<div class="bar"><i id="bar"></i></div><div class="pg" id="pg"></div>
-<div class="filt"><button data-f="all" aria-pressed="true">הכול</button><button data-f="new" aria-pressed="false">נבנו מחדש</button></div>
-</header>
-<main id="lst"></main>
-<div class="ft">מאמרים שעדיין לא נבנו מחדש נפתחים בגרסה הקודמת של האפליקציה. <a href="../">לאפליקציה הקודמת</a></div>
-</div>
+<nav class="top" id="top"><div class="wrap topin">
+ <a class="brand" href="./" aria-label="מאמרי הרבי – דף הבית"><span class="mk">מ</span><span><b>מאמרי הרבי</b><small>לימוד מודרך</small></span></a>
+ <span class="sp"></span>
+ <span class="today" id="today"></span>
+ <button class="ibtn" id="theme" aria-label="מצב כהה או בהיר" title="מצב כהה / בהיר"></button>
+</div></nav>
+
+<main class="wrap">
+<section class="hello"><h1 id="hi">שלום!</h1><p id="hisub">מאמר אחד, שורה אחר שורה – עם המקורות, השאלות וההסבר.</p></section>
+
+<section class="hero" id="hero" aria-label="המאמר לשבוע"></section>
+
+<section class="duo">
+ <div class="card cont" id="cont"></div>
+ <div class="card" id="stats"></div>
+</section>
+
+<section class="lib" id="lib">
+ <div class="lhead">
+  <div><h2>כל המאמרים</h2><p id="libsub"></p></div>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="חיפוש: שם המאמר, פרשה, מועד, שנה…" aria-label="חיפוש מאמר" autocomplete="off"></label>
+ </div>
+ <div class="filters" id="filters" role="group" aria-label="סינון"></div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<footer class="wrap ft"><span>הנוסח, הנושאים והתקצירים – מתוך <a href="https://maamorim.com">maamorim.com</a>. מקורות – מאגר ספריא.</span><a href="../">לאפליקציה הקודמת ←</a></footer>
+</main>
+
 <script src="catalog.js"></script>
+<script src="calendar.js"></script>
+<script src="h.js"></script>
 <script>
 {
-const C=window.CATALOG||[];
-const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fl=x=>`<rect x="${x-3}" y="30" width="6" height="22" rx="2" fill="#f6eedb"/><path class="fl" d="M${x},16 C${x+5},23 ${x+5},27 ${x},31 C${x-5},27 ${x-5},23 ${x},16Z" fill="#ffa62b"/>`;
-document.getElementById('hc').innerHTML=Array.from({length:8},(_,i)=>fl(30+i*20)).join('')+'<rect x="20" y="52" width="160" height="4" rx="2" fill="#f2c14e"/>';
-const n=C.filter(c=>c.status==='new').length;
-document.getElementById('bar').style.width=(C.length?n/C.length*100:0)+'%';
-document.getElementById('pg').textContent=`${n} מתוך ${C.length} מאמרים נבנו מחדש`;
-let f='all';
-function draw(){
- const years=[...new Set(C.map(c=>c.yearNum))].sort((a,b)=>a-b);
- document.getElementById('lst').innerHTML=years.map(y=>{
-  const it=C.filter(c=>c.yearNum===y&&(f==='all'||c.status==='new'));
-  if(!it.length)return '';
-  return `<h2>${E(it[0].name.split(',').pop().trim())}</h2><div class="list">${it.map(c=>{
-   const nw=c.status==='new';
-   const href=nw?`read.html?m=${encodeURIComponent(c.file)}`:`../#/m/${encodeURIComponent(c.oldId)}`;
-   return `<a class="c ${nw?'new':'old'}" href="${href}"><div><h3>${E(c.name.split(',')[0])}</h3><small>${E(c.occasion)}${c.added?" · נוסף חדש":""}</small></div><span class="b">${nw?'לימוד מודרך חדש':'גרסה ישנה'}</span></a>`}).join('')}</div>`}).join('');
+const C=(window.CATALOG||[]).map((c,i)=>({...c,ix:i}));
+const W=window.WEEKS||[];
+const $=id=>document.getElementById(id);
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IC={
+ sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+ moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>',
+ play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',
+ layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+ cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14"><path d="m5 12 5 5 9-10"/></svg>'
+};
+/* ── ערכת צבעים ── */
+const th=()=>{$('theme').innerHTML=LIMUD.theme.isDark()?IC.sun:IC.moon};th();
+$('theme').addEventListener('click',()=>{LIMUD.theme.toggle();th()});
+addEventListener('scroll',()=>$('top').classList.toggle('sc',scrollY>8),{passive:true});
+
+/* ── שם, שנה, תגיות ── */
+const title=c=>c.name.split(',')[0].trim();
+const year=c=>c.name.split(',').slice(1).join(',').trim();
+const href=c=>c.status==='new'?`read.html?m=${encodeURIComponent(c.file)}`:`../#/m/${encodeURIComponent(c.oldId)}`;
+const parts=c=>String(c.occasion||'').split('·').map(x=>x.trim()).filter(Boolean);
+const tagOf=x=>/חנוכה/.test(x)?'חנוכה':x.replace(/^(מוצאי )?ש"פ /,'').trim();
+const level=c=>!c.cat?'':/למתחילים|בסיסי/.test(c.cat)?'beg':'deep';
+
+/* ── השבוע לפי הלוח ── */
+const now=new Date();const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const wk=W.find(w=>w.s>=iso(now))||null;
+const dow=now.getDay();
+if(wk){const hd=wk.d[dow];$('today').textContent=`${['יום א׳','יום ב׳','יום ג׳','יום ד׳','יום ה׳','יום ו׳','שבת'][dow]} · ${hd} · פרשת ${wk.p.join('־')}`}
+const hr=now.getHours();$('hi').textContent=hr<5?'לילה טוב':hr<12?'בוקר טוב':hr<17?'צהריים טובים':hr<21?'ערב טוב':'לילה טוב';
+const keys=wk?[...wk.p.map(p=>'ש"פ '+p),...wk.h,...wk.d]:[];
+const matchW=c=>keys.some(k=>String(c.occasion||'').includes(k));
+const weekLabel=wk?`לשבת פרשת ${wk.p.join('־')}`+(wk.h.length?' · '+wk.h.join(' · '):''):'';
+
+/* ── המאמר לשבוע ── */
+const P=LIMUD.all();
+const wNew=C.filter(c=>c.status==='new'&&matchW(c)).sort((a,b)=>b.ix-a.ix);
+const wOld=C.filter(c=>c.status!=='new'&&matchW(c));
+let hero=wNew[0],heroKind='week';
+if(!hero){hero=[...C].reverse().find(c=>c.status==='new'&&c.added)||C.find(c=>c.status==='new');heroKind='recent'}
+function heroHTML(c,lead){
+ const pr=P[c.file];const started=pr&&pr.i>0&&!pr.done;
+ const others=[...wNew.slice(1),...wOld].slice(0,4);
+ return `<div class="txt">
+  <div class="kick"><span class="chip acc">${IC.cal}${heroKind==='week'?E(weekLabel):'נוסף לאחרונה'}</span></div>
+  <h2>${E(title(c))}<small>${E(year(c))}${c.occasion?' · '+E(c.occasion):''}</small></h2>
+  ${lead?`<p class="lead">${E(lead)}</p>`:''}
+  <div class="meta">${c.steps?`<span class="chip">${IC.layers}${c.steps} שלבים</span>`:''}${c.cat?`<span class="chip">${E(c.cat)}</span>`:''}${c.alt?'<span class="chip">שני נוסחים</span>':''}</div>
+  <div class="cta"><a class="btn pri" href="${href(c)}${started?'#'+(pr.sid||''):''}">${IC.play}${started?`המשך משלב ${pr.i+1}`:'התחל ללמוד'}</a><a class="btn sec" href="#lib">לכל המאמרים</a></div>
+  ${others.length?`<div class="more">עוד לשבוע הזה: ${others.map(o=>`<a href="${href(o)}">${E(title(o))} ${E(year(o))}</a>`).join(' · ')}</div>`:''}
+ </div>
+ <div class="pv" id="pv"><div class="sv" id="pvs"></div><div class="cap"><span id="pvt"></span><span class="dots" id="pvd"></span></div></div>`;
 }
-document.querySelectorAll('.filt button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;document.querySelectorAll('.filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()}));
+function loadM(c){return new Promise(r=>{if(!c||c.status!=='new')return r(null);const s=document.createElement('script');s.src='m/'+encodeURIComponent(c.file)+'.js';s.onload=()=>{const M=window.MAAMAR;r(M)};s.onerror=()=>r(null);document.body.appendChild(s)})}
+if(hero){$('hero').innerHTML=heroHTML(hero,'');loadM(hero).then(M=>{if(!M)return;$('hero').innerHTML=heroHTML(hero,M.lead);preview(M)})}else $('hero').remove();
+
+/* איור חי בתצוגה המקדימה: עובר בין השלבים של המאמר */
+function preview(M){
+ const st=(M.steps||[]).filter(s=>M.scenes&&M.scenes[s.scene]);if(!st.length){$('pv').remove();return}
+ const N=Math.min(st.length,6),list=st.slice(0,N);
+ $('pvd').innerHTML=list.map(()=>'<i></i>').join('');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let k=0,t0=performance.now();const dur=5200,hold=1600;
+ function frame(t){const el=$('pvs');if(!el)return;let e=t-t0;if(e>dur+hold){k=(k+1)%N;t0=t;e=0}
+  const s=list[k],p=still?1:Math.min(1,e/dur);
+  el.innerHTML=H.wrap(M.scenes[s.scene](p,H),'pv');
+  $('pvt').innerHTML=`<b>שלב ${M.steps.indexOf(s)+1}</b> · ${E(s.title)}`;
+  [...$('pvd').children].forEach((d,i)=>d.classList.toggle('on',i===k));
+  if(!still)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame);
+}
+
+/* ── המשך מאיפה שעצרתי ── */
+const byId=Object.fromEntries(C.filter(c=>c.file).map(c=>[c.file,c]));
+const recent=Object.entries(P).filter(([id])=>byId[id]).sort((a,b)=>b[1].t-a[1].t);
+const last=recent.find(([,p])=>!p.done&&(p.i>0||p.p>0.05))||recent.find(([,p])=>!p.done)||recent[0];
+if(last){const[id,p]=last,c=byId[id],pct=Math.round((p.done?1:p.p||0)*100);
+ $('cont').innerHTML=`<div class="lb">${IC.book}המשך מאיפה שעצרת</div><h3>${E(title(c))} <span style="color:var(--mute);font-weight:500;font-size:15px">${E(year(c))}</span></h3>
+ <p>${p.done?'סיימת את המאמר. אפשר לחזור ולעבור על הסיכום והמפה.':`שלב ${p.i+1} מתוך ${p.n}${p.st?' · '+E(p.st):''}`}</p>
+ <div class="bar"><i style="width:${pct}%"></i></div>
+ <div class="row2"><span class="pct">${pct}% מהמאמר</span><a class="btn ${p.done?'sec':'pri'}" href="read.html?m=${encodeURIComponent(id)}${!p.done&&p.sid?'#'+E(p.sid):''}">${p.done?'פתח שוב':'המשך ללמוד'}</a></div>
+ ${recent.length>1?`<div class="more">גם: ${recent.filter(r=>r[0]!==id).slice(0,3).map(([i])=>`<a href="read.html?m=${encodeURIComponent(i)}">${E(title(byId[i]))}</a>`).join(' · ')}</div>`:''}`}
+else{$('cont').innerHTML=`<div class="lb">${IC.book}המשך מאיפה שעצרת</div><h3>עוד לא התחלת ללמוד</h3><p>כשתפתח מאמר, הוא יופיע כאן עם המקום שבו עצרת, כדי שתוכל לחזור אליו בלחיצה.</p>${hero?`<div><a class="btn sec" href="${href(hero)}">להתחיל במאמר לשבוע</a></div>`:''}`}
+
+/* ── ההתקדמות שלי ── */
+{const started=Object.keys(P).filter(id=>byId[id]).length,done=Object.values(P).filter(p=>p.done).length,str=LIMUD.streak();
+ const ds=new Set(LIMUD.days());const wd=[];const d0=new Date();d0.setDate(d0.getDate()-d0.getDay());
+ for(let i=0;i<7;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);wd.push(`<i class="${ds.has(iso(d))?'on':''}${i===dow?' td':''}" title="${iso(d)}">${'אבגדהוש'[i]}</i>`)}
+ $('stats').innerHTML=`<div class="lb">${IC.chart}ההתקדמות שלי</div><div class="stats"><div class="stat"><b>${started}</b><span>התחלת</span></div><div class="stat"><b>${done}</b><span>סיימת</span></div><div class="stat fire"><b>${str}</b><span>${str===1?'יום ברצף':'ימים ברצף'}</span></div></div><div class="week" aria-label="ימי לימוד השבוע">${wd.join('')}</div>`}
+
+/* ── ספרייה: חיפוש ומסננים ── */
+const nNew=C.filter(c=>c.status==='new').length;
+$('libsub').innerHTML=`<span class="prog">${C.length} מאמרים · ${nNew} בגרסה החדשה <span class="bar"><i style="width:${C.length?nNew/C.length*100:0}%"></i></span></span>`;
+const tagCount={};C.forEach(c=>new Set(parts(c).map(tagOf)).forEach(t=>{if(!/^[א-ת]{1,2}['"]/.test(t))tagCount[t]=(tagCount[t]||0)+1}));
+const tags=Object.entries(tagCount).sort((a,b)=>b[1]-a[1]).slice(0,10).map(x=>x[0]);
+const F=[['all','הכול'],['week','לשבוע הזה'],['new','בגרסה החדשה'],['beg','למתחילים'],['deep','לעמיקים'],['go','בתהליך'],['sep'],...tags.map(t=>['t:'+t,t])];
+let f='all';
+$('filters').innerHTML=F.map(([k,t])=>k==='sep'?'<span class="sep"></span>':`<button data-f="${E(k)}" aria-pressed="${k===f}">${E(t)}</button>`).join('');
+$('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.f;$('filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+const norm=s=>String(s).replace(/[״"׳'\u0591-\u05c7־\-,·]/g,'').replace(/\s+/g,' ').trim();
+$('q').addEventListener('input',draw);
+function pass(c){
+ if(f==='week'&&!matchW(c))return false;if(f==='new'&&c.status!=='new')return false;
+ if((f==='beg'||f==='deep')&&level(c)!==f)return false;if(f==='go'&&!(P[c.file]&&!P[c.file].done))return false;
+ if(f.startsWith('t:')&&!parts(c).map(tagOf).includes(f.slice(2)))return false;
+ const q=norm($('q').value);if(q){const hay=norm(c.name+' '+c.occasion+' '+(c.cat||''));if(!q.split(' ').every(w=>hay.includes(w)))return false}
+ return true}
+function card(c,i){const p=P[c.file],nw=c.status==='new',pct=p?Math.round((p.done?1:p.p||0)*100):0;
+ return `<a class="m${nw?'':' old'}" href="${href(c)}" style="animation-delay:${Math.min(i,12)*25}ms">
+  <div class="yr"><span>${E(year(c))}</span>${p&&p.done?`<span class="done">${IC.check}סיימת</span>`:nw?(matchW(c)?'<span class="chip gold">לשבוע הזה</span>':''):'<span class="chip">גרסה קודמת</span>'}</div>
+  <h3>${E(title(c))}</h3><div class="oc">${E(c.occasion)}</div>
+  ${p&&!p.done?`<div class="bar"><i style="width:${pct}%"></i></div>`:''}
+  <div class="tags">${c.steps?`<span class="chip">${c.steps} שלבים</span>`:''}${c.cat?`<span class="chip">${E(c.cat)}</span>`:''}${c.alt?'<span class="chip">שני נוסחים</span>':''}</div></a>`}
+function draw(){const L=C.filter(pass).sort((a,b)=>(b.status==='new')-(a.status==='new')||(matchW(b)-matchW(a))||b.yearNum-a.yearNum);
+ $('grid').innerHTML=L.length?L.map(card).join(''):'<div class="empty">לא נמצאו מאמרים. נסה מילה אחרת או מסנן אחר.</div>'}
 draw();
 }
 </script>

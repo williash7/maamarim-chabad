@@ -1,0 +1,65 @@
+/* ── מערכת העיצוב המשותפת: ספרייה + קורא ──
+   מודרני ונקי: רקע בהיר, הרבה אוויר, כרטיסים, צבע הדגשה אחד (כחול).
+   מצב כהה לפי הגדרת המכשיר, או לפי הבחירה בכפתור (data-theme). */
+:root{
+ color-scheme:light;
+ --bg:#f6f7f9;--card:#ffffff;--card2:#f1f3f7;--ink:#141821;--ink2:#454c5c;--mute:#7c8496;--line:#e4e7ee;--line2:#d5dae4;
+ --acc:#2f5fe0;--acc2:#1f47b8;--accs:#eaf0ff;--acci:#ffffff;
+ --gold:#b7791f;--golds:#fff4dc;--teal:#0f8b8d;--teals:#e3f6f6;--violet:#6b4fd8;--violets:#f0ecff;--rose:#d4476b;
+ --shadow:0 1px 2px rgba(20,24,33,.05),0 6px 24px rgba(20,24,33,.06);
+ --shadow2:0 2px 6px rgba(20,24,33,.06),0 18px 48px rgba(20,24,33,.12);
+ --r:18px;--r2:12px;
+ --ui:Heebo,"Noto Sans Hebrew",Arial,sans-serif;--serif:"Frank Ruhl Libre","David Libre",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ color-scheme:dark;
+ --bg:#0e1015;--card:#171a21;--card2:#1e222b;--ink:#eceef3;--ink2:#b9bfcc;--mute:#828a9b;--line:#262b36;--line2:#323846;
+ --acc:#7c9dff;--acc2:#a3baff;--accs:#1b2440;--acci:#0e1015;
+ --gold:#f0c060;--golds:#2c2414;--teal:#4fd1d3;--teals:#102a2b;--violet:#b8a6ff;--violets:#211c38;--rose:#ff8fa8;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25);--shadow2:0 2px 6px rgba(0,0,0,.4),0 18px 48px rgba(0,0,0,.45);
+}}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#0e1015;--card:#171a21;--card2:#1e222b;--ink:#eceef3;--ink2:#b9bfcc;--mute:#828a9b;--line:#262b36;--line2:#323846;
+ --acc:#7c9dff;--acc2:#a3baff;--accs:#1b2440;--acci:#0e1015;
+ --gold:#f0c060;--golds:#2c2414;--teal:#4fd1d3;--teals:#102a2b;--violet:#b8a6ff;--violets:#211c38;--rose:#ff8fa8;
+ --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25);--shadow2:0 2px 6px rgba(0,0,0,.4),0 18px 48px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{text-wrap:balance;margin:0}
+a{color:var(--acc)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+.serif{font-family:var(--serif)}
+
+/* כפתורים */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid transparent;font-weight:650;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--acc);color:var(--acci);box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 30%,transparent)}
+.btn.pri:hover{background:var(--acc2)}
+.btn.sec{background:var(--card);color:var(--ink);border-color:var(--line2)}
+.btn.sec:hover{border-color:var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink2)}
+.ibtn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink2);flex:none}
+.ibtn:hover{border-color:var(--line2);color:var(--ink)}
+.ibtn svg{width:20px;height:20px}
+
+/* תגיות */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;background:var(--card2);color:var(--ink2);white-space:nowrap}
+.chip.acc{background:var(--accs);color:var(--acc)}
+.chip.gold{background:var(--golds);color:var(--gold)}
+.chip svg{width:14px;height:14px}
+
+/* מותג */
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.brand .mk{width:36px;height:36px;border-radius:11px;background:var(--acc);color:var(--acci);display:grid;place-items:center;font:800 19px/1 var(--serif);flex:none}
+.brand b{display:block;font-size:16.5px;line-height:1.15;font-weight:800}
+.brand small{display:block;font-size:12.5px;color:var(--mute);line-height:1.2}
+
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes flick{0%,100%{transform:scaleY(1) skewX(0)}30%{transform:scaleY(1.08) skewX(-3deg)}60%{transform:scaleY(.94) skewX(2deg)}}
+@keyframes glow{0%,100%{opacity:.25}50%{opacity:.5}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
