@@ -55,5 +55,6 @@ window.CATALOG = [
 {"mid": null, "oldId": null, "name": "ד\"ה ודוד עבדי נשיא להם לעולם, ה'תשל\"ב", "yearNum": 5732, "occasion": "ש\"פ ויגש · ז' טבת · ה' טבת", "status": "new", "file": "770", "wid": 770, "added": true, "steps": 15, "cat": "יותר עמוק"},
 {"mid": null, "oldId": null, "name": "ד\"ה ויגש אליו יהודה, ה'תשכ\"ט", "yearNum": 5729, "occasion": "ש\"פ ויגש · ז' טבת", "status": "new", "file": "638", "wid": 638, "added": true, "steps": 12, "cat": "מתאים למתחילים", "alt": 1},
 {"mid": null, "oldId": null, "name": "ד\"ה ויגש אליו יהודה, ה'תשל\"ד", "yearNum": 5734, "occasion": "ש\"פ ויגש · ד' טבת", "status": "new", "file": "861", "wid": 861, "added": true, "steps": 14, "cat": "מתאים למתחילים", "alt": 1},
+{"mid": null, "oldId": null, "name": "ד\"ה באתי לגני, ה'תשכ\"ז", "yearNum": 5727, "occasion": "מוצאי ש\"פ בשלח · יו\"ד שבט · י\"א שבט", "status": "new", "file": "553", "wid": 553, "added": true, "steps": 21, "cat": "יותר עמוק", "alt": 1},
 {"mid": null, "oldId": null, "name": "שיחת ש\"פ ויגש, ה'תשמ\"ז (ספר השיחות, מוגה)", "yearNum": 5747, "occasion": "ש\"פ ויגש", "status": "new", "file": "sicha-vayigash-5747", "wid": null, "added": true}
 ];
