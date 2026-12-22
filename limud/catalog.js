@@ -57,5 +57,6 @@ window.CATALOG = [
 {"mid": null, "oldId": null, "name": "ד\"ה ויגש אליו יהודה, ה'תשל\"ד", "yearNum": 5734, "occasion": "ש\"פ ויגש · ד' טבת", "status": "new", "file": "861", "wid": 861, "added": true, "steps": 14, "cat": "מתאים למתחילים", "alt": 1},
 {"mid": null, "oldId": null, "name": "ד\"ה באתי לגני, ה'תשכ\"ז", "yearNum": 5727, "occasion": "מוצאי ש\"פ בשלח · יו\"ד שבט · י\"א שבט", "status": "new", "file": "553", "wid": 553, "added": true, "steps": 21, "cat": "יותר עמוק", "alt": 1},
 {"mid": null, "oldId": null, "name": "שיחת ש\"פ ויגש, ה'תשמ\"ז (ספר השיחות, מוגה)", "yearNum": 5747, "occasion": "ש\"פ ויגש", "status": "new", "file": "sicha-vayigash-5747", "wid": null, "added": true},
-{"mid": null, "oldId": null, "name": "ד\"ה ויגש אליו יהודה, ה'תשל\"ו", "yearNum": 5736, "occasion": "ש\"פ ויגש · ט' טבת · ה' טבת", "status": "new", "file": "950", "wid": 950, "added": true, "steps": 19, "cat": "קבלה"}
+{"mid": null, "oldId": null, "name": "ד\"ה ויגש אליו יהודה, ה'תשל\"ו", "yearNum": 5736, "occasion": "ש\"פ ויגש · ט' טבת · ה' טבת", "status": "new", "file": "950", "wid": 950, "added": true, "steps": 19, "cat": "קבלה"},
+{"mid": null, "oldId": null, "name": "ד\"ה ויקרא יעקב אל בניו, ה'תשכ\"ה", "yearNum": 5725, "occasion": "ש\"פ ויחי · י\"ד טבת", "status": "new", "file": "444", "wid": 444, "added": true, "steps": 11, "cat": "מתאים למתחילים"}
 ];
