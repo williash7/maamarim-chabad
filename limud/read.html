@@ -208,6 +208,40 @@ body.v-mix .row{grid-template-columns:1fr}body.v-mix .cn{display:none}body.v-mix
 .sbox blockquote{margin:0 0 10px;padding-inline-start:12px;border-inline-start:2px solid var(--gold);font-family:var(--serif);font-size:17px;line-height:1.8}
 .done{margin:40px 0 0;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 20px;box-shadow:var(--shadow)}
 .done h3{font-size:22px;font-weight:800}.done p{color:var(--ink2);margin:6px 0 14px}
+/* ── סעיפים: סימון תחילת סעיף, וסיכום בסופו (כתוב / טבלה ודיאגרמות / צפייה ברצף) ── */
+.secmk{display:flex;align-items:center;gap:12px;margin:34px 0 4px;color:var(--gold);font-weight:800;font-size:15px}
+.secmk::before,.secmk::after{content:"";flex:1;height:1px;background:var(--line2)}
+.secmk span{display:inline-flex;align-items:center;gap:8px;background:var(--golds);border-radius:999px;padding:5px 14px 5px 16px}
+.secmk i{font-style:normal;font-family:var(--serif);font-size:20px;line-height:1}
+.rows .secmk{margin:22px 0 6px}
+.secsum{margin:26px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.secsum .ssh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.secsum .ssh b{font-size:19px;font-weight:800}.secsum .ssh span{color:var(--mute);font-size:14px}
+.stabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.stabs button{font:inherit;font-size:15px;font-weight:650;border:1px solid var(--line2);background:var(--card2);color:var(--ink2);border-radius:999px;padding:8px 16px;cursor:pointer;min-height:40px}
+.stabs button.on{background:var(--accs);border-color:var(--acc);color:var(--acc)}
+.stabs button.play{background:var(--golds);border-color:var(--gold);color:var(--gold)}
+.spane[hidden]{display:none}
+.spane .sw p{font-size:17px;line-height:1.85;margin:0 0 10px;color:var(--ink)}
+.spane .sw ol{margin:0;padding-inline-start:22px}.spane .sw li{font-size:16.5px;line-height:1.75;margin-bottom:6px;color:var(--ink2)}.spane .sw li b{color:var(--ink)}
+.spane h4{font-size:15px;color:var(--mute);font-weight:650;margin:16px 0 8px}.spane h4:first-child{margin-top:0}
+.spane .amap{padding:16px 10px;border-radius:16px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.thumbs figure{margin:0;background:var(--card2);border-radius:14px;overflow:hidden;cursor:zoom-in;border:1px solid var(--line)}
+.thumbs figure svg{display:block;width:100%;height:auto}
+.thumbs figcaption{font-size:13.5px;color:var(--ink2);padding:7px 10px;line-height:1.45}
+.seq{position:fixed;inset:0;z-index:70;background:rgba(8,10,16,.9);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px}
+.seq.on{display:flex}
+.seqin{width:min(900px,100%);max-height:100%;display:flex;flex-direction:column;gap:8px;color:#e8ebf2}
+.seqh{display:flex;align-items:center;gap:10px}.seqh b{flex:1;font-size:16px;font-weight:700}
+.seqh button,.seqc button{font:inherit;color:#e8ebf2;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;min-height:40px;padding:0 16px;cursor:pointer;font-size:15px}
+.seqh button{width:40px;padding:0}
+#seqv{border-radius:18px;overflow:hidden;background:#0b0e1c}#seqv svg{display:block;width:100%;height:auto;max-height:calc(100vh - 230px)}
+.seqbar{display:flex;gap:4px;direction:rtl}.seqbar i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;cursor:pointer}.seqbar i b{display:block;height:100%;width:0;background:#f0c060}
+.seqc{display:flex;justify-content:center;gap:8px}
+#seqcap{margin:0;min-height:3.2em;font-size:15.5px;line-height:1.6;color:#c9cfdd;text-align:center}
+#seqcap b{color:#fff}
+@media(max-width:600px){.secsum{padding:14px 12px}.stabs button{flex:1 1 auto;padding:8px 10px;font-size:14.5px}.thumbs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -243,6 +277,7 @@ body.v-mix .row{grid-template-columns:1fr}body.v-mix .cn{display:none}body.v-mix
 <div class="pop" id="pop" role="tooltip"></div>
 <div class="live" id="live" role="button" aria-label="איור חי – הגדלה"><div id="livev"></div><button id="livex" aria-label="מזעור">–</button></div>
 <div class="zoom" id="zoom" role="dialog" aria-label="איור מוגדל"><div><div id="zoomv"></div><p>לחיצה לסגירה</p></div></div>
+<div class="seq" id="seq" role="dialog" aria-modal="true" aria-label="צפייה ברצף באיורי הסעיף"><div class="seqin"><div class="seqh"><b id="seqt"></b><button id="seqx" aria-label="סגירה">✕</button></div><div id="seqv"></div><div class="seqbar" id="seqbar"></div><div class="seqc"><button id="seqb">הקודם</button><button id="seqpp">השהיה</button><button id="seqn">הבא</button></div><p id="seqcap" aria-live="polite"></p></div></div>
 <div class="resume" id="resume" role="status"><span id="resumet"></span><a class="btn pri" id="resumeb" href="#">המשך</a><button class="x" id="resumex" aria-label="סגירה">✕</button></div>
 
 <script src="h.js"></script>
@@ -260,7 +295,7 @@ if(M.alt){const A=M.alt;let v='main';try{v=localStorage.getItem('limudNusach')||
  NUS={html:NUS,labels:[lb.main,lb.alt],cur:v};
  if(v==='alt'){const G=Object.fromEntries(M.steps.map(x=>[x.id,x])),R=u=>{if(typeof u!=='string')return [u];const[x,y,z]=u.split('.'),ln=G[x]&&G[x].lines[y];return ln?(z===undefined?ln.g:[ln.g[z]].filter(Boolean)):[]};
   const st=A.steps.map(x=>({...x,lines:x.lines.map(l=>({t:l.t,hl:l.hl,g:l.u.flatMap(R)}))}));
-  M={...M,...A,steps:st,scenes:M.scenes,site:M.site}}}
+  M={...M,...A,steps:st,scenes:M.scenes,site:M.site,sections:A.sections}}}
 document.title=M.title+" "+M.year+" – לימוד מודרך";
 const E=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -304,6 +339,53 @@ if(M.site&&M.site.category)M.info.push(["סוג",M.site.category]);
 $('info').innerHTML=M.info.map(([a,b])=>`<div><dt>${E(a)}</dt><dd>${E(b)}</dd></div>`).join('')+`<div><dt>הנוסח</dt><dd><a href="${E(M.source.site)}">${E(M.source.label)}</a></dd></div>`;
 /* ── שלבים ── */
 $('flow').innerHTML=M.steps.map((s,si)=>`<section class="step" id="${s.id}"><div class="sh${M.scenes&&M.scenes[s.scene]?' hasbig':''}"><div><div class="ch">שלב ${si+1} · ${E(s.ch)}</div><h3>${E(s.title)}</h3><p>${E(s.q)}</p></div><div class="sc${M.scenes&&M.scenes[s.scene]?' big':''}" data-si="${si}" role="button" aria-label="הגדלת האיור">${M.scenes&&M.scenes[s.scene]?H.wrap(M.scenes[s.scene](0,H),'s'+si):svg(s.scene)}</div></div><div class="rows">${s.lines.map(l=>`<div class="row${l.g.length?'':' empty'}"><div class="tx">${line(l.t,l.hl)}</div><div class="cn"></div><div class="gl2">${l.g.map(item).join('')}</div></div>`).join('')}</div>${s.end?`<div class="end"><div class="lb">מה למדנו בשלב הזה</div><p>${E(s.end.t)}</p>${s.end.pair?`<div class="pr"><div><b>${E(s.end.pair.a)}</b>${E(s.end.pair.at)}</div><div><b>${E(s.end.pair.b)}</b>${E(s.end.pair.bt)}</div></div>`:''}</div>`:''}</section>`).join('');
+/* ── סעיפים ── M.sections=[{l:"א",at:"s1"},{l:"ב",at:"s4",t:[...],tb:{cols,rows}},...]; at הוא שלב ("s4") או שורה בתוך שלב ("a8.2").
+   לפני כל סעיף (חוץ מא') מסמנים "סעיף ב", ובסוף כל סעיף תיבת סיכום: כתוב, טבלה ודיאגרמות, וצפייה ברצף באיורים של שלביו. ── */
+const SEC=(M.sections||[]).map(x=>{const[sid,ln]=String(x.at).split('.');return {...x,si:M.steps.findIndex(s=>s.id===sid),li:+(ln||0)}}).filter(x=>x.si>-1).sort((a,b)=>a.si-b.si||a.li-b.li);
+SEC.forEach((x,k)=>{const n=SEC[k+1];x.last=n?(n.li>0?n.si:n.si-1):M.steps.length-1;x.ix=[];for(let i=x.si;i<=x.last;i++)x.ix.push(i)});
+const hasSc=i=>M.scenes&&M.scenes[M.steps[i].scene];
+const secName=x=>x.l==='א'&&SEC.length>1?'סעיף א':'סעיף '+x.l;
+function secBox(x,k){const a=x.ix[0]+1,b=x.ix[x.ix.length-1]+1,nsc=x.ix.filter(hasSc).length;
+ return `<div class="secsum" data-k="${k}" role="region" aria-label="סיכום ${E(secName(x))}"><div class="ssh"><b>סיכום ${E(secName(x))}</b><span>${a===b?'שלב '+a:'שלבים '+a+'–'+b}</span></div><div class="stabs"><button data-t="w" class="on" aria-pressed="true">כתוב</button><button data-t="d" aria-pressed="false">טבלה ודיאגרמות</button>${nsc?`<button data-t="p" class="play">▶ צפייה ברצף (${nsc} איורים)</button>`:''}</div><div class="spane" data-p="w">${secWritten(x)}</div><div class="spane" data-p="d" hidden></div></div>`}
+function secWritten(x){if(x.t&&x.t.length)return `<div class="sw">${x.t.map(p=>`<p>${E(p)}</p>`).join('')}</div>`;
+ return `<div class="sw"><ol>${x.ix.map(i=>{const s=M.steps[i];return `<li><b>${E(s.title)}.</b> ${E(s.end?s.end.t:s.q)}</li>`}).join('')}</ol></div>`}
+function secDiag(x,k){let h='';
+ if(x.tb)h+=`<h4>טבלה</h4><table class="tb"><thead><tr>${x.tb.cols.map(c=>`<th>${E(c)}</th>`).join('')}</tr></thead><tbody>${x.tb.rows.map(r=>`<tr>${r.map(c=>`<td>${E(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ const prs=x.ix.filter(i=>M.steps[i].end&&M.steps[i].end.pair);
+ if(prs.length)h+=`<h4>זה מול זה</h4><table class="prs"><thead><tr><th>צד אחד</th><th>הצד השני</th><th>שלב</th></tr></thead><tbody>${prs.map(i=>{const p=M.steps[i].end.pair;return `<tr><td><b>${E(p.a)}</b>${E(p.at)}</td><td><b>${E(p.b)}</b>${E(p.bt)}</td><td><a href="#${M.steps[i].id}">שלב ${i+1}</a></td></tr>`}).join('')}</tbody></table>`;
+ const ids=x.ix.map(i=>M.steps[i].id),nodes=(M.map||[]).filter(n=>ids.includes(n.s));
+ if(nodes.length)h+=`<h4>מהלך הטיעון בסעיף</h4><div class="amap">${nodes.map((n,j)=>(n.via&&j?`<div class="av">${E(n.via)}</div>`:'')+`<a class="an${n.key?' key':''}" href="#${E(n.s)}" data-s="${E(n.s)}"><b>${E(n.t)}</b><span>${E(n.d)}</span></a>`).join('')}</div>`;
+ const th=x.ix.filter(hasSc);
+ if(th.length)h+=`<h4>האיורים של הסעיף</h4><div class="thumbs">${th.map(i=>`<figure data-si="${i}" role="button" tabindex="0" aria-label="הגדלת האיור של שלב ${i+1}">${H.wrap(M.scenes[M.steps[i].scene](1,H),'t'+k+'_'+i)}<figcaption>שלב ${i+1} · ${E(M.steps[i].title)}</figcaption></figure>`).join('')}</div>`;
+ return h||'<p>אין לסעיף הזה טבלה או איורים.</p>'}
+if(SEC.length){const F=$('flow'),stE=[...F.querySelectorAll('.step')],mk=x=>{const d=document.createElement('div');d.className='secmk';d.id='sec-'+x.l;d.innerHTML=`<span>סעיף <i>${E(x.l)}</i></span>`;return d},bx=k=>{const d=document.createElement('div');d.innerHTML=secBox(SEC[k],k);return d.firstChild};
+ SEC.forEach((x,k)=>{const at=x.li>0?stE[x.si].querySelectorAll('.row')[x.li]:stE[x.si];if(!at)return;if(k>0)at.before(bx(k-1));if(k>0||x.l!=='א')at.before(mk(x))});
+ F.appendChild(bx(SEC.length-1));
+ F.addEventListener('click',e=>{const b=e.target.closest('.stabs button');if(b){const box=b.closest('.secsum'),k=+box.dataset.k;if(b.dataset.t==='p'){seqOpen(k);return}
+   box.querySelectorAll('.stabs button[data-t="w"],.stabs button[data-t="d"]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+   box.querySelectorAll('.spane').forEach(p=>{p.hidden=p.dataset.p!==b.dataset.t});const d=box.querySelector('.spane[data-p="d"]');if(b.dataset.t==='d'&&!d.dataset.r){d.innerHTML=secDiag(SEC[k],k);d.dataset.r=1}return}
+  const f=e.target.closest('.thumbs figure');if(f){const i=+f.dataset.si;$('zoomv').innerHTML=H.wrap(M.scenes[M.steps[i].scene](1,H),'z');$('zoom').classList.add('on')}});
+ F.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('.thumbs figure');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();f.click()}})}
+/* ── צפייה ברצף: כל איור של הסעיף מתפתח מ־0 עד 1, ואחריו הבא ── */
+const SQ={on:false,list:[],j:0,t:0,last:0,paused:false,raf:0,drawn:-1},DUR=7000,HOLD=1600,ease=v=>v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2;
+function seqOpen(k){const x=SEC[k];SQ.list=x.ix.filter(hasSc);if(!SQ.list.length)return;SQ.k=k;SQ.j=0;SQ.t=0;SQ.paused=false;SQ.on=true;
+ $('seqt').textContent='צפייה ברצף · '+secName(x);$('seqbar').innerHTML=SQ.list.map((i,j)=>`<i data-j="${j}" title="שלב ${i+1}"><b></b></i>`).join('');
+ $('seq').classList.add('on');document.body.style.overflow='hidden';$('seqpp').textContent='השהיה';SQ.last=performance.now();SQ.drawn=-1;cancelAnimationFrame(SQ.raf);SQ.raf=requestAnimationFrame(seqTick);setTimeout(()=>$('seqpp').focus(),50)}
+function seqClose(){SQ.on=false;cancelAnimationFrame(SQ.raf);$('seq').classList.remove('on');document.body.style.overflow='';$('seqv').innerHTML=''}
+function seqGo(j){SQ.j=Math.max(0,Math.min(SQ.list.length-1,j));SQ.t=0;SQ.drawn=-1;if(SQ.paused){SQ.paused=false;$('seqpp').textContent='השהיה'}}
+function seqTick(now){if(!SQ.on)return;const dt=Math.min(100,now-SQ.last);SQ.last=now;if(!SQ.paused)SQ.t+=dt;
+ if(SQ.t>DUR+HOLD){if(SQ.j<SQ.list.length-1){SQ.j++;SQ.t=0;SQ.drawn=-1}else{SQ.t=DUR+HOLD;SQ.paused=true;$('seqpp').textContent='שוב מההתחלה';SQ.done=true}}
+ const i=SQ.list[SQ.j],s=M.steps[i],p=ease(Math.min(1,SQ.t/DUR)),key=SQ.j*1000+Math.round(p*400);
+ if(key!==SQ.drawn){SQ.drawn=key;$('seqv').innerHTML=H.wrap(M.scenes[s.scene](p,H),'q');
+  $('seqcap').innerHTML=`<b>שלב ${i+1} · ${E(s.title)}</b><br>${E(p<1||!s.end?s.q:s.end.t)}`;
+  [...$('seqbar').children].forEach((b,j)=>b.firstChild.style.width=(j<SQ.j?100:j>SQ.j?0:Math.min(100,SQ.t/DUR*100))+'%')}
+ SQ.raf=requestAnimationFrame(seqTick)}
+$('seqx').addEventListener('click',seqClose);
+$('seq').addEventListener('click',e=>{if(e.target.id==='seq')seqClose()});
+$('seqpp').addEventListener('click',()=>{if(SQ.done&&SQ.paused){SQ.done=false;seqGo(0);return}SQ.paused=!SQ.paused;$('seqpp').textContent=SQ.paused?'המשך':'השהיה'});
+$('seqn').addEventListener('click',()=>{SQ.done=false;seqGo(SQ.j+1)});$('seqb').addEventListener('click',()=>{SQ.done=false;seqGo(SQ.t>1500?SQ.j:SQ.j-1)});
+$('seqbar').addEventListener('click',e=>{const b=e.target.closest('i');if(b){SQ.done=false;seqGo(+b.dataset.j)}});
+document.addEventListener('keydown',e=>{if(!SQ.on)return;if(e.key==='Escape')seqClose();else if(e.key==='ArrowLeft')$('seqn').click();else if(e.key==='ArrowRight')$('seqb').click();else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('seqpp').click()}});
 /* ── סוף הדף ── */
 $('sumcap').textContent='כל המאמר ב־'+M.summary.flow.length+' צעדים';if(M.map){$('amapb').innerHTML=M.map.map(n=>(n.via?`<div class="av">${E(n.via)}</div>`:'')+`<a class="an${n.key?' key':''}" href="#${E(n.s)}" data-s="${E(n.s)}"><b>${E(n.t)}</b><span>${E(n.d)}</span></a>`).join('')}else{$('amap').remove()}
 $('map').innerHTML=M.summary.flow.map(x=>`<li><span>${E(x)}</span></li>`).join('');
