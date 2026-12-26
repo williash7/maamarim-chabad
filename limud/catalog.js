@@ -62,5 +62,6 @@ window.CATALOG = [
 {"mid": null, "oldId": null, "name": "ד\"ה ויחי יעקב, ה'תשכ\"ז", "yearNum": 5727, "occasion": "ש\"פ ויחי · י\"א טבת", "status": "new", "file": "550", "wid": 550, "added": true, "steps": 12, "cat": "מתאים למתחילים", "alt": 1},
 {"mid": null, "oldId": null, "name": "קונטרס בית רבינו שבבבל, ה'תשנ\"ב (ספר השיחות, מוגה)", "yearNum": 5752, "occasion": "כ' מרחשון", "status": "new", "file": "beis-rabbeinu-5752", "wid": null, "added": true, "steps": 15},
 {"mid": null, "oldId": null, "name": "ד\"ה יהודה אתה יודוך אחיך, ה'תש\"ל", "yearNum": 5730, "occasion": "ש\"פ ויחי · י\"ח טבת", "status": "new", "file": "680", "wid": 680, "added": true, "steps": 10, "cat": "קבלה", "alt": 1},
-{"mid": null, "oldId": null, "name": "ד\"ה באתי לגני, ה'תשמ\"ז", "yearNum": 5747, "occasion": "יו\"ד שבט · שבוע פרשת בשלח", "status": "new", "file": "1480", "wid": 1480, "added": true, "steps": 16, "cat": "יותר עמוק", "alt": 1}
+{"mid": null, "oldId": null, "name": "ד\"ה באתי לגני, ה'תשמ\"ז", "yearNum": 5747, "occasion": "יו\"ד שבט · שבוע פרשת בשלח", "status": "new", "file": "1480", "wid": 1480, "added": true, "steps": 16, "cat": "יותר עמוק", "alt": 1},
+{"mid": null, "oldId": null, "name": "ד\"ה ואני נתתי לך שכם אחד, ה'תשל\"ב", "yearNum": 5732, "occasion": "ש\"פ ויחי · י\"ד טבת", "status": "new", "file": "771", "wid": 771, "added": true, "steps": 15, "cat": "ביאור מושג בהרחבה", "alt": 1}
 ];
