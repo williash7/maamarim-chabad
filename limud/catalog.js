@@ -63,5 +63,6 @@ window.CATALOG = [
 {"mid": null, "oldId": null, "name": "קונטרס בית רבינו שבבבל, ה'תשנ\"ב (ספר השיחות, מוגה)", "yearNum": 5752, "occasion": "כ' מרחשון", "status": "new", "file": "beis-rabbeinu-5752", "wid": null, "added": true, "steps": 15},
 {"mid": null, "oldId": null, "name": "ד\"ה יהודה אתה יודוך אחיך, ה'תש\"ל", "yearNum": 5730, "occasion": "ש\"פ ויחי · י\"ח טבת", "status": "new", "file": "680", "wid": 680, "added": true, "steps": 10, "cat": "קבלה", "alt": 1},
 {"mid": null, "oldId": null, "name": "ד\"ה באתי לגני, ה'תשמ\"ז", "yearNum": 5747, "occasion": "יו\"ד שבט · שבוע פרשת בשלח", "status": "new", "file": "1480", "wid": 1480, "added": true, "steps": 16, "cat": "יותר עמוק", "alt": 1},
-{"mid": null, "oldId": null, "name": "ד\"ה ואני נתתי לך שכם אחד, ה'תשל\"ב", "yearNum": 5732, "occasion": "ש\"פ ויחי · י\"ד טבת", "status": "new", "file": "771", "wid": 771, "added": true, "steps": 15, "cat": "ביאור מושג בהרחבה", "alt": 1}
+{"mid": null, "oldId": null, "name": "ד\"ה ואני נתתי לך שכם אחד, ה'תשל\"ב", "yearNum": 5732, "occasion": "ש\"פ ויחי · י\"ד טבת", "status": "new", "file": "771", "wid": 771, "added": true, "steps": 15, "cat": "ביאור מושג בהרחבה", "alt": 1},
+{"mid": null, "oldId": null, "name": "לקוטי שיחות חלק ל, ויחי ב: \"הראה לו שטר אירוסין ושטר כתובה\" (משיחות ש\"פ ויחי וש\"פ שמות ה'תשמ\"ז)", "yearNum": 5747, "occasion": "ש\"פ שמות · כ\"ג טבת", "status": "new", "file": "ls30-vayechi-2", "wid": null, "added": true, "steps": 14, "cat": "ביאור פסוק ע\"פ חסידות"}
 ];
