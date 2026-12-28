@@ -5,6 +5,12 @@
 "units": 334,
 "parts": []
 },
+"bz2015": {
+"file": "74a3621104a485e9271b",
+"title": "ביאורי הזהר — מהדורה חדשה ומתוקנת תשע״ה",
+"units": 569,
+"parts": []
+},
 "chakira": {
 "file": "a6163c44927ce52e2965",
 "title": "ספר החקירה (הצמח צדק)",
@@ -17,16 +23,46 @@
 "units": 114,
 "parts": []
 },
+"derechchaim": {
+"file": "58242397de37055992de",
+"title": "דרך חיים",
+"units": 311,
+"parts": []
+},
 "dmz": {
 "file": "fd3dec3cb019e42f6eb5",
 "title": "דרך מצותיך (הצמח צדק)",
 "units": 474,
 "parts": []
 },
+"enina": {
+"file": "cc3bec33c85b5a78260c",
+"title": "ענינה של תורת החסידות",
+"units": 29,
+"parts": []
+},
+"hagada1": {
+"file": "7de770d1a653cb374a18",
+"title": "לקוטי טעמים ומנהגים להגדה של פסח",
+"units": 22,
+"parts": []
+},
+"hagada2": {
+"file": "1156f2de65fd6e07d33f",
+"title": "לקוטי טעמים ומנהגים להגדה של פסח, עם ביאור ״דברי שלום״",
+"units": 21,
+"parts": []
+},
+"hayomyom": {
+"file": "d165dfa0bde089edf974",
+"title": "היום יום",
+"units": 383,
+"parts": []
+},
 "hemshech5666": {
-"file": "145cefc3e221c44cd418",
+"file": "2201e860cfff4e3cb3a4",
 "title": "המשך יום טוב של ראש השנה תרס״ו",
-"units": 760,
+"units": 1181,
 "parts": []
 },
 "hemshech5672": {
@@ -53,8 +89,14 @@
 "units": 126,
 "parts": []
 },
+"igrashab6": {
+"file": "ef51474876ae6ea5a978",
+"title": "אגרות קודש אדמו״ר הרש״ב, כרך ו׳",
+"units": 161,
+"parts": []
+},
 "igray14": {
-"file": "82defba07fb5a39e956f",
+"file": "20067b1f45f24e285efd",
 "title": "אגרות קודש אדמו״ר הריי״צ, כרך יד",
 "units": 371,
 "parts": []
@@ -293,6 +335,12 @@
 "units": 957,
 "parts": []
 },
+"kum": {
+"file": "3e263987bed8b4fd70d7",
+"title": "קונטרס ומעין",
+"units": 69,
+"parts": []
+},
 "lksy10": {
 "file": "6c0153ab537ec785fdb2",
 "title": "לקוטי שיחות, כרך י (בראשית)",
@@ -456,7 +504,7 @@
 "parts": []
 },
 "lksy35": {
-"file": "541cb39e72cb74e9f5fe",
+"file": "309e9387ff9f99ee56c7",
 "title": "לקוטי שיחות, כרך לה (בראשית)",
 "units": 346,
 "parts": []
@@ -474,7 +522,7 @@
 "parts": []
 },
 "lksy38": {
-"file": "da29507968b80e051880",
+"file": "023d54785f319a30b52a",
 "title": "לקוטי שיחות, כרך לח (במדבר)",
 "units": 233,
 "parts": []
@@ -527,6 +575,30 @@
 "units": 1295,
 "parts": []
 },
+"maaluka1": {
+"file": "926d0849935c292ddeb1",
+"title": "מאמרים מלוקטים, חלק א",
+"units": 52,
+"parts": []
+},
+"maaluka2": {
+"file": "b3d43efcc3aeaf456394",
+"title": "מאמרים מלוקטים, חלק ב",
+"units": 57,
+"parts": []
+},
+"maaluka3": {
+"file": "fb2de4e35c95f1e70206",
+"title": "מאמרים מלוקטים, חלק ג",
+"units": 61,
+"parts": []
+},
+"maaluka4": {
+"file": "c78b911b41847fcb0780",
+"title": "מאמרים מלוקטים, חלק ד",
+"units": 44,
+"parts": []
+},
 "maamtz": {
 "file": "3083219576b09d0f5753",
 "title": "מאמרי אדמו״ר הצמח צדק",
@@ -546,15 +618,27 @@
 "parts": []
 },
 "maggidortorah": {
-"file": "3994654897b8a1309651",
+"file": "137f2657b895d1501f5a",
 "title": "אור תורה לרב המגיד ממזריטש",
 "units": 522,
+"parts": []
+},
+"milot": {
+"file": "113d709355e7aeb6fc29",
+"title": "פירוש המילות",
+"units": 71,
 "parts": []
 },
 "mm": {
 "file": "b9af4f466f8a1b6cd6b1",
 "title": "מאמרי אדמו״ר הזקן",
 "units": 1484,
+"parts": []
+},
+"mmtm": {
+"file": "78e124a9793da77ad062",
+"title": "מאמרים מתוך תורת מנחם",
+"units": 7,
 "parts": []
 },
 "mmyear5562": {
@@ -615,6 +699,12 @@
 "file": "7c73905a88a209f85b87",
 "title": "מאמרי אדמו״ר הזקן, תקע״ג",
 "units": 23,
+"parts": []
+},
+"ner": {
+"file": "61a0f2e24778e0d10f7b",
+"title": "נר מצוה ותורה אור",
+"units": 3,
 "parts": []
 },
 "ora": {
@@ -1001,6 +1091,18 @@
 "units": 361,
 "parts": []
 },
+"rayatz-tarpat": {
+"file": "57066634e6f4229f6591",
+"title": "ספר המאמרים אדמו״ר הריי״צ, תרפ״ט",
+"units": 25,
+"parts": []
+},
+"rayatz-tartzav": {
+"file": "6afd2ef4fb1cc8c15889",
+"title": "ספר המאמרים אדמו״ר הריי״צ, תרצ״ב–תרצ״ג",
+"units": 48,
+"parts": []
+},
 "rayatz568081": {
 "file": "4e3e25bd1e819595e8fa",
 "title": "ספר המאמרים לאדמו״ר הריי״צ, תר״פ–תרפ״א",
@@ -1014,7 +1116,7 @@
 "parts": []
 },
 "rayatzsichos5680-87": {
-"file": "8257a4486c73b2ae1897",
+"file": "4193b39811382db18ea4",
 "title": "ספר השיחות אדמו״ר הריי״צ, תר״פ–תרפ״ז",
 "units": 324,
 "parts": []
@@ -1091,6 +1193,30 @@
 "units": 79,
 "parts": []
 },
+"shutz-cm": {
+"file": "086220297c2078cd7abd",
+"title": "שו״ת אדמו״ר הצמח צדק, חושן משפט ומפתחות",
+"units": 117,
+"parts": []
+},
+"shutz-eh": {
+"file": "f6551fe6d1f98f037f77",
+"title": "שו״ת אדמו״ר הצמח צדק, אבן העזר",
+"units": 469,
+"parts": []
+},
+"shutz-oh": {
+"file": "742bdedf49f7ea8e89ba",
+"title": "שו״ת אדמו״ר הצמח צדק, אורח חיים",
+"units": 122,
+"parts": []
+},
+"shutz-yd": {
+"file": "0276cc09d3c8bce6c024",
+"title": "שו״ת אדמו״ר הצמח צדק, יורה דעה",
+"units": 380,
+"parts": []
+},
 "siddurdach": {
 "file": "884f05201f727802c914",
 "title": "סידור עם דא״ח",
@@ -1107,6 +1233,12 @@
 "file": "5017eca87f6a43aae3b9",
 "title": "תניא",
 "units": 119,
+"parts": []
+},
+"teshuva": {
+"file": "56e0bba36b9117675281",
+"title": "שערי תשובה",
+"units": 13,
 "parts": []
 },
 "tm1": {
@@ -1403,10 +1535,100 @@
 "units": 23,
 "parts": []
 },
+"tm63": {
+"file": "c22432cf6a9784d3c5bc",
+"title": "תורת מנחם, כרך ס״ג (תשל״א ב)",
+"units": 406,
+"parts": []
+},
+"tm64": {
+"file": "2ad84c5df2c35e5138b6",
+"title": "תורת מנחם, כרך ס״ד (תשל״א ג)",
+"units": 435,
+"parts": []
+},
+"tm65": {
+"file": "9c423d5e456e761e24c1",
+"title": "תורת מנחם, כרך ס״ה (תשל״א ד)",
+"units": 227,
+"parts": []
+},
+"tm66": {
+"file": "effa8e81ba538eca25ed",
+"title": "תורת מנחם, כרך ס״ו (תשל״ב א)",
+"units": 381,
+"parts": []
+},
+"tm67": {
+"file": "7ebacc6fe2d76132f621",
+"title": "תורת מנחם, כרך ס״ז (תשל״ב ב)",
+"units": 442,
+"parts": []
+},
+"tm68": {
+"file": "d1c940274a96ae5ef25a",
+"title": "תורת מנחם, כרך ס״ח (תשל״ב ג)",
+"units": 415,
+"parts": []
+},
+"tm69": {
+"file": "401e8b315ace2d146e79",
+"title": "תורת מנחם, כרך ס״ט (תשל״ב ד)",
+"units": 313,
+"parts": []
+},
 "tm7": {
 "file": "6734dadeaf159e9e40bd",
 "title": "תורת מנחם, כרך ז׳ (תשי״ג א)",
 "units": 36,
+"parts": []
+},
+"tm70": {
+"file": "61f256777dfaf8cc3fdd",
+"title": "תורת מנחם, כרך ע׳ (תשל״ג א)",
+"units": 303,
+"parts": []
+},
+"tm71": {
+"file": "50bddb00da1ed080bdee",
+"title": "תורת מנחם, כרך ע״א (תשל״ג ב)",
+"units": 324,
+"parts": []
+},
+"tm72": {
+"file": "5a87eafc39da94506e8b",
+"title": "תורת מנחם, כרך ע״ב (תשל״ג ג)",
+"units": 395,
+"parts": []
+},
+"tm73": {
+"file": "aaa798c2587acb202a8e",
+"title": "תורת מנחם, כרך ע״ג (תשל״ג ד)",
+"units": 268,
+"parts": []
+},
+"tm74": {
+"file": "ecf2c7b072fe10836851",
+"title": "תורת מנחם, התוועדויות תשל״ד",
+"units": 111,
+"parts": []
+},
+"tm75": {
+"file": "044ac8114888812749b6",
+"title": "תורת מנחם, התוועדויות תשל״ה",
+"units": 122,
+"parts": []
+},
+"tm76": {
+"file": "a70d2c28dd503a35c83a",
+"title": "תורת מנחם, התוועדויות תשל״ו",
+"units": 127,
+"parts": []
+},
+"tm77": {
+"file": "7b20c26baf30f4e204c2",
+"title": "תורת מנחם, התוועדויות תשנ״ב",
+"units": 84,
 "parts": []
 },
 "tm8": {
@@ -1533,6 +1755,18 @@
 "file": "a19bcc8c638beeeb19c3",
 "title": "תורת חיים (אדמו״ר האמצעי)",
 "units": 3130,
+"parts": []
+},
+"tosh": {
+"file": "be458b5311cd3e196381",
+"title": "שו״ת תורת שלום",
+"units": 89,
+"parts": []
+},
+"tzadikhaskala": {
+"file": "85c6803b80c118a8b9eb",
+"title": "אדמו״ר הצמח צדק ותנועת ההשכלה",
+"units": 12,
 "parts": []
 },
 "tzavaat": {
