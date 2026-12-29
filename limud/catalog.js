@@ -69,5 +69,6 @@ window.CATALOG = [
 {"mid": null, "oldId": null, "name": "לקוטי שיחות חלק לא, שמות ג: \"וירכיבם על החמור\" (ש\"פ שמות ה'תשמ\"ז, מוגה)", "yearNum": 5747, "occasion": "ש\"פ שמות · כ\"ג טבת", "status": "new", "file": "ls31-shemos-3", "wid": null, "added": true, "steps": 17, "cat": "ביאור פסוק ע\"פ חסידות"},
 {"mid": null, "oldId": null, "name": "שיחת ש\"פ שמות, מבה\"ח שבט ה'תשמ\"ז (ספר השיחות, מוגה)", "yearNum": 5747, "occasion": "ש\"פ שמות · כ\"ג טבת", "status": "new", "file": "sicha-shemos-5747", "wid": null, "added": true, "steps": 16, "cat": "עבודה"},
 {"mid": null, "oldId": null, "name": "התוועדות ש\"פ שמות, מבה\"ח שבט ה'תשמ\"ז (ספר השיחות ותורת מנחם)", "yearNum": 5747, "occasion": "ש\"פ שמות · כ\"ג טבת", "status": "new", "file": "hisv-shemos-5747", "wid": null, "added": true, "steps": 51, "cat": "מתאים למתחילים"},
-{"mid": null, "oldId": null, "name": "ד\"ה היושבת בגנים, ה'תשי\"ג", "yearNum": 5713, "occasion": "ש\"פ שמות · כ\"ג טבת · מבה\"ח שבט", "status": "new", "file": "49", "wid": 49, "added": true, "steps": 21, "cat": "יותר עמוק"}
+{"mid": null, "oldId": null, "name": "ד\"ה היושבת בגנים, ה'תשי\"ג", "yearNum": 5713, "occasion": "ש\"פ שמות · כ\"ג טבת · מבה\"ח שבט", "status": "new", "file": "49", "wid": 49, "added": true, "steps": 21, "cat": "יותר עמוק"},
+{"mid": null, "oldId": null, "name": "ד\"ה ואלה שמות, ה'תשט\"ז", "yearNum": 5716, "occasion": "ש\"פ שמות · כ\"ג טבת · מבה\"ח שבט", "status": "new", "file": "121", "wid": 121, "added": true, "steps": 17, "cat": "ביאור מושג בהרחבה", "alt": 1}
 ];
